@@ -352,6 +352,148 @@
     .t-nightops .board.live::after, .t-nightops .clue .w::after { animation: none; }
     .cn-card, .tile, .pips i { transition: none; }
   }
+
+  /* ================= BIG SCREENS AND FOLDABLES ================= */
+  body.duo { padding: 0; height: 100dvh; overflow: hidden; }
+  body.duo #app { max-width: none; height: 100dvh; display: flex; flex-direction: column; padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); }
+  body.duo .hdr { flex: none; width: 100%; }
+  body.duo .screen.active { flex: 1; min-height: 0; width: 100%; }
+  body.duo #screen-landing.active, body.duo #screen-ended.active { max-width: 560px; margin: 0 auto; overflow-y: auto; }
+  body.duo-laptop #app:has(#screen-game.active) .hdr, body.duo-book #app:has(#screen-game.active) .hdr { display: none; }
+
+  /* ---------- game: the board is sized to whatever room it has ---------- */
+  body.duo #screen-game.active { display: grid; gap: 10px; }
+  body.duo .g-head { grid-area: head; min-width: 0; } body.duo .g-give { grid-area: give; min-width: 0; min-height: 0; overflow: auto; }
+  body.duo .g-show { grid-area: show; min-width: 0; } body.duo .g-act { grid-area: act; min-width: 0; }
+  body.duo .g-log { grid-area: log; min-height: 0; overflow: auto; margin: 0; }
+  body.duo .g-board { grid-area: board; container-type: size; min-height: 0; min-width: 0; display: flex; align-items: center; justify-content: center; }
+  body.duo .g-board .board { width: min(100cqw, 100cqh * 1.1); margin: 0; }
+  body.duo .g-board .cn-card { font-size: clamp(8px, min(2.3cqw, 2.4cqh), 19px); }
+  body.duo .g-give .card, body.duo .g-show .clue { margin-bottom: 0; }
+  body.duo .g-head .score { margin-bottom: 0; }
+
+  body.duo-wide #screen-game.active { grid-template-columns: minmax(0, 1fr) minmax(300px, 370px); grid-template-rows: auto auto auto minmax(0, 1fr) auto; grid-template-areas: "board head" "board show" "board give" "board log" "board act"; }
+  body.duo-tall #app { max-width: 720px; margin: 0 auto; }
+  body.duo-tall #screen-game.active { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto minmax(0, 1fr) auto minmax(0, 90px); grid-template-areas: "head" "show" "give" "board" "act" "log"; }
+  body.duo-tall .g-give { max-height: 34dvh; }
+
+  /* half-folded like a laptop: the board stands up on the top half; clues, the workshop and the log sit below the crease */
+  body.duo-laptop #app { padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  body.duo-laptop #screen-game.active { gap: 0 14px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: calc(var(--segA) - max(8px, env(safe-area-inset-top)) - 8px) calc(var(--hinge) + 16px) minmax(0, 1fr); grid-template-areas: "head board show" ". . ." "give give log"; }
+  body.duo-laptop .g-act { grid-area: give; align-self: start; }
+  body.duo-laptop .g-head, body.duo-laptop .g-show { align-self: center; }
+  body.duo-laptop .g-head .score { flex-wrap: wrap; }
+  body.duo-laptop .g-head .status { flex-wrap: wrap; gap: 4px; }
+
+  /* half-folded like a book: the board on the left page, everything else on the right */
+  body.duo-book #screen-game.active { gap: 10px 0; grid-template-columns: calc(var(--segA) - max(14px, env(safe-area-inset-left)) - 10px) calc(var(--hinge) + 20px) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; grid-template-areas: "head . show" "board . give" "board . log" "act . log"; }
+  body.duo-book .g-board .cn-card { font-size: clamp(8px, min(2.6cqw, 2.4cqh), 13px); }
+
+  /* ---------- the spymaster's workshop ---------- */
+  .workshop:empty { display: none; }
+  .workshop { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line, rgba(128,128,128,.35)); }
+  .workshop small { display: block; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); margin-bottom: 5px; }
+  .kc { display: grid; grid-template-columns: repeat(5, 14px); gap: 3px; padding: 5px; background: #111; border-radius: 4px; box-shadow: inset 0 0 0 2px #333; }
+  .kc i { width: 14px; height: 14px; border-radius: 2px; background: #555; }
+  .kc .kc-red { background: var(--red); } .kc .kc-blue { background: var(--blue); } .kc .kc-yellow { background: var(--neu); } .kc .kc-black { background: #000; box-shadow: inset 0 0 0 1px #888; }
+  .kc i.used { opacity: .25; } .kc i.pick { outline: 2px solid #fff; outline-offset: 1px; }
+  .ws-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+  .ws-chip { min-height: 32px; padding: 4px 10px; border-radius: 99px; border: 2px solid var(--kc, var(--hi)); background: transparent; color: var(--fg); font: 700 12px var(--body); text-transform: uppercase; letter-spacing: .03em; cursor: pointer; }
+  .ws-chip.red { --kc: var(--red); } .ws-chip.blue { --kc: var(--blue); }
+  .ws-chip.on { background: var(--kc); color: #fff; }
+  .ws-sum { margin: 0 0 8px; font-size: 12.5px; color: var(--mute); } .ws-sum b { color: var(--hi); font-size: 15px; }
+  .ws-avoid { display: flex; flex-wrap: wrap; gap: 4px; }
+  .av { padding: 2px 7px; border-radius: 4px; font: 700 11px var(--body); text-transform: uppercase; border: 1px solid; opacity: .85; }
+  .av.black { background: #000; color: #fff; border-color: #fff; } .av.red { color: var(--red); } .av.blue { color: var(--blue); }
+  .cn-card.target { outline: 3px dashed var(--hi); outline-offset: 2px; z-index: 2; }
+  body:not(.duo) .workshop { grid-template-columns: 1fr; }
+  body:not(.duo) .ws-key { display: flex; gap: 10px; align-items: center; } body:not(.duo) .ws-key small { margin: 0; }
+
+  /* ---------- lobby: the room on one side, the teams on the other ---------- */
+  body.duo #screen-lobby.active { display: grid; gap: 14px 20px; }
+  body.duo .l-left, body.duo .l-right { min-height: 0; overflow-y: auto; min-width: 0; }
+  body.duo-wide #screen-lobby.active { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  body.duo-tall #screen-lobby.active { overflow-y: auto; display: block; }
+  body.duo-book #screen-lobby.active { gap: 0; grid-template-columns: calc(var(--segA) - max(14px, env(safe-area-inset-left)) - 10px) calc(var(--hinge) + 20px) minmax(0, 1fr); }
+  body.duo-book .l-right { grid-column: 3; }
+  body.duo-laptop #screen-lobby.active { gap: 0; grid-template-rows: calc(var(--segA) - 70px) calc(var(--hinge) + 16px) minmax(0, 1fr); }
+  body.duo-laptop .l-right { grid-row: 3; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 0 14px; align-content: start; }
+  body.duo-laptop .l-right .teams { grid-row: 1 / span 3; }
+  body.duo-laptop .l-left { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: 0 16px; align-content: center; }
+  body.duo-laptop .l-left .code { grid-row: 1 / span 3; align-self: center; }
+
+  /* ================= THEMED FOLDS ================= */
+  /* Night Ops: a laptop, literally. A monitor up top, a terminal below */
+  body.duo #app.t-nightops .g-board { padding: 12px; border: 10px solid #1a2127; border-radius: 14px 14px 6px 6px; background: repeating-linear-gradient(0deg, rgba(62,230,196,.04) 0 1px, transparent 1px 3px), #02080b; box-shadow: inset 0 0 0 1px #33414d, 0 0 26px rgba(62,230,196,.15); }
+  body.duo #app.t-nightops .g-give .card, body.duo #app.t-nightops .g-log { background: #01060a; border: 1px solid rgba(62,230,196,.4); border-radius: 4px; font-family: "Share Tech Mono", monospace; box-shadow: inset 0 0 20px rgba(62,230,196,.08); }
+  body.duo #app.t-nightops .giverow { position: relative; padding-left: 104px; }
+  body.duo #app.t-nightops .giverow::before { content: "> TRANSMIT"; position: absolute; left: 0; top: 50%; transform: translateY(-50%); color: var(--hi); font: 400 14px "Share Tech Mono", monospace; text-shadow: 0 0 8px rgba(62,230,196,.6); }
+  body.duo #app.t-nightops .g-log .log-entry { font-family: "Share Tech Mono", monospace; color: #6fd9bf; border: 0; padding: 2px 0; }
+  body.duo #app.t-nightops .g-log .log-entry::before { content: "> "; color: var(--hi); }
+  body.duo #app.t-nightops .g-log .lab::after { content: " · comms terminal"; }
+  body.duo-book #app.t-nightops .g-show .clue, body.duo-book #app.t-nightops .g-head { border-radius: 4px; }
+
+  /* Case File: a telegram and ticker tape below the crease; an open folder with a paperclip on the book fold */
+  body.duo #app.t-casefile .g-give .card { position: relative; background: #f1e4c3; color: #2a2118; border: 0; border-radius: 2px; padding-top: 34px; font-family: "Special Elite", monospace; box-shadow: 0 4px 10px rgba(0,0,0,.4); }
+  body.duo #app.t-casefile .g-give .card::before { content: "WESTERN AGENCY TELEGRAM"; position: absolute; left: 0; right: 0; top: 0; padding: 7px 12px; background: #c9a85a; color: #2a2118; font: 700 12px "Courier Prime", monospace; letter-spacing: .2em; }
+  body.duo #app.t-casefile .g-give .lab, body.duo #app.t-casefile .g-give small, body.duo #app.t-casefile .ws-sum { color: #6b5a40; }
+  body.duo #app.t-casefile .g-give input { background: transparent; border: 0; border-bottom: 2px dotted #6b5a40; color: #2a2118; font-family: "Special Elite", monospace; border-radius: 0; }
+  body.duo #app.t-casefile .ws-chip { color: #2a2118; }
+  body.duo-laptop #app.t-casefile .g-log, body.duo-wide #app.t-casefile .g-log { background: #efe3c4; color: #2a2118; border: 0; border-radius: 0; padding: 10px 16px; font-family: "Courier Prime", monospace;
+    -webkit-mask: radial-gradient(circle at 6px 7px, transparent 3px, #000 3.5px) left top / 12px 14px repeat-y, radial-gradient(circle at 6px 7px, transparent 3px, #000 3.5px) right top / 12px 14px repeat-y, linear-gradient(#000 0 0) center / calc(100% - 24px) 100% no-repeat; mask: radial-gradient(circle at 6px 7px, transparent 3px, #000 3.5px) left top / 12px 14px repeat-y, radial-gradient(circle at 6px 7px, transparent 3px, #000 3.5px) right top / 12px 14px repeat-y, linear-gradient(#000 0 0) center / calc(100% - 24px) 100% no-repeat; }
+  body.duo-laptop #app.t-casefile .g-log .log-entry, body.duo-wide #app.t-casefile .g-log .log-entry { display: inline; border: 0; color: #2a2118; text-transform: uppercase; font-size: 12px; letter-spacing: .04em; }
+  body.duo-laptop #app.t-casefile .g-log .log-entry::after, body.duo-wide #app.t-casefile .g-log .log-entry::after { content: " STOP "; font-weight: 700; color: #8b2b1f; }
+  body.duo-laptop #app.t-casefile .g-log .lab::after { content: " · ticker tape"; }
+  body.duo-book #app.t-casefile #screen-game.active { position: relative; }
+  body.duo-book #app.t-casefile #screen-game.active::after { content: ""; position: absolute; z-index: 9; top: 10px; left: calc(var(--segA) - max(14px, env(safe-area-inset-left)) + var(--hinge) / 2 - 16px); width: 22px; height: 70px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 70'%3E%3Cpath d='M6 20 V56 a5 5 0 0 0 10 0 V12 a8 8 0 0 0 -16 0 V60 a11 11 0 0 0 22 0 V22' fill='none' stroke='%23b9bec4' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; filter: drop-shadow(0 2px 2px rgba(0,0,0,.5)); }
+  body.duo-book #app.t-casefile .g-board { background: #e9dcb9; padding: 12px; border-radius: 2px; box-shadow: inset 0 0 30px rgba(120,90,40,.25); }
+  body.duo-book #app.t-casefile .g-log { background: #f3e9d2; color: #2a2118; font-family: "Special Elite", monospace; border: 0; background-image: repeating-linear-gradient(180deg, transparent 0 21px, rgba(60,90,140,.25) 21px 22px); }
+  body.duo-book #app.t-casefile .g-log .log-entry { color: #2a2118; border: 0; }
+  body.duo-book #app.t-casefile .g-log .lab::after { content: " · case notes"; }
+
+  /* Spy Reel: a cinema. The board on screen between the sprocket holes, the clue as a title card, the log as credits */
+  body.duo #app.t-spyreel .g-board { position: relative; padding: 22px 12px; background: #1d1b1a; border-radius: 4px; }
+  body.duo #app.t-spyreel .g-board::before, body.duo #app.t-spyreel .g-board::after { content: ""; position: absolute; left: 6px; right: 6px; height: 10px; background: repeating-linear-gradient(90deg, #f2e8d5 0 10px, transparent 10px 22px); border-radius: 2px; opacity: .9; }
+  body.duo #app.t-spyreel .g-board::before { top: 6px; } body.duo #app.t-spyreel .g-board::after { bottom: 6px; }
+  body.duo #app.t-spyreel .g-show .clue { background: #1d1b1a; color: #f2e8d5; border: 3px double #f2e8d5; box-shadow: none; text-align: center; }
+  body.duo #app.t-spyreel .g-show .clue .lab { color: #f2c14e; letter-spacing: .3em; }
+  body.duo #app.t-spyreel .g-show .clue .lab::before { content: "Now showing · "; }
+  body.duo #app.t-spyreel .g-show .clue .w { font-size: 34px; color: #f2c14e; }
+  body.duo #app.t-spyreel .g-log { text-align: center; background: #1d1b1a; color: #f2e8d5; border: 0; }
+  body.duo #app.t-spyreel .g-log .lab { color: #f2c14e; letter-spacing: .3em; }
+  body.duo #app.t-spyreel .g-log .lab::after { content: " · the credits"; }
+  body.duo #app.t-spyreel .g-log .log-entry { color: #f2e8d5; border: 0; text-transform: uppercase; letter-spacing: .08em; font-size: 11.5px; }
+  body.duo-book #app.t-spyreel .g-show .clue { position: relative; padding: 18px 12px; border: 0; }
+  body.duo-book #app.t-spyreel .g-show .clue::before { content: ""; position: absolute; inset: 0; border: 6px solid transparent; background: radial-gradient(circle, #fff3c4 0 2px, #f2c14e 2.6px, transparent 3.4px) 0 0 / 14px 14px border-box;
+    -webkit-mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0); animation: bulbs 1.2s steps(2) infinite; pointer-events: none; }
+  @keyframes bulbs { to { background-position: 7px 0; } }
+  body.duo-book #app.t-spyreel .g-board { padding: 26px 12px; }
+
+  /* side-by-side clue entry and workshop where the screen is wide enough */
+  body.duo-laptop #clueGiveBox, body.duo-tall #clueGiveBox { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); column-gap: 14px; align-content: start; }
+  body.duo-laptop #clueGiveBox > :not(.workshop), body.duo-tall #clueGiveBox > :not(.workshop) { grid-column: 1; }
+  body.duo-laptop #clueGiveBox .workshop, body.duo-tall #clueGiveBox .workshop { grid-column: 2; grid-row: 1 / span 4; margin: 0; padding: 0 0 0 14px; border-top: 0; border-left: 1px dashed var(--line, rgba(128,128,128,.35)); }
+  body.duo-laptop #clueGiveBox[style*="none"], body.duo-tall #clueGiveBox[style*="none"] { display: none !important; }
+  /* on the short top half the cards turn landscape, so the board can use the width */
+  body.duo-laptop .g-board .cn-card { aspect-ratio: 1.75 / 1; font-size: clamp(9px, min(1.9cqw, 4.2cqh), 17px); }
+  body.duo-laptop .g-board .board { width: min(100cqw, 100cqh * 1.72); gap: 5px; }
+  body.duo-laptop #screen-game.active { grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr) minmax(0, 1fr); }
+  body.duo-book .g-board, body.duo-wide .g-board { align-items: flex-start; }
+  body.duo-tall #screen-game.active { grid-template-rows: auto auto auto minmax(0, 1fr) auto auto; }
+  body.duo-tall .g-log { max-height: 84px; }
+
+  /* the spymaster's own workshop switch */
+  .give-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .give-hd .lab { margin: 0 0 7px; }
+  #wsLobby:not(:empty) { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 8px 10px; border-radius: var(--r); background: var(--panel); border: var(--panelBd); }
+  .ws-switch { display: inline-flex; align-items: center; gap: 7px; flex: none; min-height: 32px; padding: 0 4px; border: 0; background: none; color: var(--fg); font: 700 12px var(--body); letter-spacing: .04em; cursor: pointer; }
+  .ws-switch .knob { position: relative; width: 36px; height: 20px; border-radius: 99px; background: rgba(128,128,128,.45); transition: background .2s; }
+  .ws-switch .knob::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.4); transition: transform .2s; }
+  .ws-switch.on .knob { background: var(--hi); } .ws-switch.on .knob::after { transform: translateX(16px); }
+  .ws-note { font-size: 12px; color: var(--mute); line-height: 1.3; }
+  #app.t-casefile .g-give .ws-switch, body.duo #app.t-casefile .g-give .ws-switch { color: inherit; }
+
 </style>
 </head>
 <body>
@@ -384,6 +526,7 @@
 
 <!-- LOBBY -->
 <section id="screen-lobby" class="screen">
+  <div class="l-left">
   <div class="code paper">
     <small><span data-t="home">Room code</span><span data-t="casefile">Case number</span><span data-t="nightops">Secure channel</span><span data-t="spyreel">Now showing · room</span> · share it with your friends</small>
     <b id="lobbyCode">----</b>
@@ -397,6 +540,8 @@
     <button class="th" id="th-spyreel" data-k="spyreel" onclick="pickTheme('spyreel')"><span class="tick">Selected</span><span class="sw spyreel"><i></i><i></i><i></i></span><span class="nm">Spy Reel</span><span class="ds">60s film poster</span></button>
   </div>
   <p class="note" id="themeNote"></p>
+  </div>
+  <div class="l-right">
 
   <div class="teams">
     <div class="team red">
@@ -413,6 +558,7 @@
 
   <div id="spymasterToggleBox" style="display:none">
     <button class="btn sec" id="spymasterToggleBtn" onclick="toggleSpymaster()">Become Spymaster</button>
+    <div id="wsLobby"></div>
   </div>
 
   <div class="card" id="hostControlsBox" style="display:none">
@@ -432,40 +578,44 @@
   <div class="card center" id="lobbyWaitBox" style="display:none">
     <p class="small" style="margin:0">Waiting for the host to start the game…</p>
   </div>
+  </div>
 </section>
 
 <!-- GAME -->
 <section id="screen-game" class="screen">
+  <div class="g-head">
   <div class="status"><span class="turn" id="turnPill"></span><span class="role" id="roleBanner"></span></div>
   <div class="score">
     <div class="tile red" id="redTile"><span class="nm" id="redName"></span><b id="redScore">9</b><small>agents left</small><div class="pips" id="redPips"></div></div>
     <span class="vs">VS</span>
     <div class="tile blue" id="blueTile"><span class="nm" id="blueName"></span><b id="blueScore">8</b><small>agents left</small><div class="pips" id="bluePips"></div></div>
   </div>
+  </div>
 
-  <div id="clueGiveBox" class="card" style="display:none">
-    <p class="lab" id="giveLab">Give your team a clue</p>
+  <div class="g-give"><div id="clueGiveBox" class="card" style="display:none">
+    <div class="give-hd"><p class="lab" id="giveLab">Give your team a clue</p><span id="wsGame"></span></div>
     <div class="giverow">
       <input type="text" id="clueWordInput" placeholder="One-word clue" maxlength="24" autocomplete="off">
       <input type="number" id="clueNumberInput" min="1" max="9" value="1" aria-label="Number of related cards">
     </div>
     <button class="btn" id="giveBtn" onclick="submitClue()">Give clue</button>
-  </div>
+    <div class="workshop" id="workshop"></div>
+  </div></div>
 
-  <div id="clueDisplayBox" class="clue paper" style="display:none">
+  <div class="g-show"><div id="clueDisplayBox" class="clue paper" style="display:none">
     <p class="lab" id="clueLab">Clue</p>
     <div class="w" id="clueWordDisplay">-</div>
     <p class="n" id="clueNumberDisplay"></p>
-  </div>
+  </div></div>
 
-  <div class="board live" id="board"></div>
-  <p class="hint" id="armHint" style="display:none">Tap the highlighted card again to confirm your guess.</p>
+  <div class="g-board"><div class="board live" id="board"></div></div>
+  <div class="g-act"><p class="hint" id="armHint" style="display:none">Tap the highlighted card again to confirm your guess.</p>
   <div id="endTurnBox" style="display:none">
     <button class="btn sec" onclick="endTurnManually()">End turn</button>
-  </div>
+  </div></div>
 
-  <div class="card">
-    <p class="lab">Game log</p>
+  <div class="card g-log">
+    <p class="lab" id="logLab">Game log</p>
     <div id="cnLogList"></div>
   </div>
 </section>
@@ -771,6 +921,7 @@ function renderLobby(wasLobby) {
   if (me && me.team) {
     document.getElementById("spymasterToggleBtn").textContent = me.isSpymaster ? "Give up Spymaster" : "Become Spymaster";
   }
+  renderWsSwitch("wsLobby", me, true);
 
   document.querySelectorAll("#app .th").forEach(b => { b.disabled = !isHost; });
   document.getElementById("themeNote").textContent = isHost ? "Everyone in the room sees the theme you pick." : "The host picks the theme.";
@@ -958,6 +1109,7 @@ function renderGame() {
 
   renderBoard(me, canGuess);
   renderCNLog();
+  renderWorkshop(me, iAmSpymasterGivingClue);
 }
 
 // A new clue arrives in the theme's own way.
@@ -1080,6 +1232,7 @@ function submitClue() {
   gameRef.update(updates);
   document.getElementById("clueWordInput").value = "";
   document.getElementById("clueNumberInput").value = "1";
+  wsPick.clear(); markTargets();
 }
 
 let guessBusy = false;
@@ -1479,6 +1632,98 @@ function cnBackToStart() {
   if (gameCode) tasks.push(db.ref("cardColors/" + gameCode).remove().catch(e => console.warn("Could not delete card colors:", e)));
   Promise.all(tasks).finally(() => location.reload());
 }
+
+// ================= BIG SCREENS AND FOLDABLES =================
+// Open wide, the board gets the room it needs with everything else beside it. Half-folded (with Safari's
+// Device Posture and Viewport Segments features on) nothing sits on the crease, and each theme dresses the
+// two halves its own way. Only the phone being folded changes; everyone else's screen is untouched.
+let duoLay = "";
+function duoSegments() {
+  if (window.__simSegs !== undefined) return window.__simSegs;   // the preview page only
+  const v = window.viewport; return v && v.segments ? v.segments : null;
+}
+function duoLayoutFor() {
+  const w = innerWidth, h = innerHeight, sg = duoSegments();
+  const folded = window.__simSegs !== undefined || !navigator.devicePosture || navigator.devicePosture.type === "folded";
+  if (sg && sg.length === 2 && folded) {
+    const [s0, s1] = sg;
+    if (s1.top >= s0.bottom - 1) return ["laptop", s0.height, s1.top - s0.bottom];
+    return ["book", s0.width, s1.left - s0.right];
+  }
+  if (w >= 740 && w / h >= 4 / 3) return ["wide"];
+  if (w >= 600 && h >= 700) return ["tall"];
+  return [""];
+}
+function applyDuo() {
+  const [m, segA, hinge] = duoLayoutFor(), b = document.body;
+  b.style.setProperty("--segA", (segA || 0) + "px"); b.style.setProperty("--hinge", (hinge || 0) + "px");
+  if (m === duoLay) return;
+  ["duo", "duo-wide", "duo-tall", "duo-book", "duo-laptop"].forEach(c => b.classList.remove(c));
+  if (m) b.classList.add("duo", "duo-" + m);
+  duoLay = m;
+}
+addEventListener("resize", applyDuo);
+if (navigator.devicePosture) navigator.devicePosture.addEventListener("change", applyDuo);
+["(vertical-viewport-segments: 2)", "(horizontal-viewport-segments: 2)"].forEach(q => { try { const mq = matchMedia(q); mq.addEventListener ? mq.addEventListener("change", applyDuo) : mq.addListener(applyDuo); } catch (e) {} });
+applyDuo();
+
+// ================= THE SPYMASTER'S WORKSHOP =================
+// While you're working out a clue: a mini key card, and your team's hidden agents as chips. Tap the ones
+// your clue is aiming at and the number fills itself in; they're outlined on the board, and the words you
+// must steer clear of are listed so you can check the clue doesn't brush against them.
+const wsPick = new Set();
+function markTargets() {
+  document.querySelectorAll("#board .cn-card").forEach((b, i) => b.classList.toggle("target", wsPick.has(i)));
+}
+// Each spymaster chooses for themselves, on their own phone. It's off by default on a normal phone (to save
+// scrolling) and on for open or folded big screens, until they flip it. The switch only exists for whoever
+// currently holds the spymaster role, so it appears or vanishes the moment the role changes hands.
+function wsOn() {
+  let v = null; try { v = localStorage.getItem("cnWorkshop"); } catch (e) {}
+  return v === null ? duoLay !== "" : v === "1";
+}
+function renderWsSwitch(id, me, withNote) {
+  const el = document.getElementById(id); if (!el) return;
+  if (!me || !me.isSpymaster) { el.innerHTML = ""; return; }
+  const on = wsOn();
+  el.innerHTML = `<button type="button" class="ws-switch ${on ? "on" : ""}" role="switch" aria-checked="${on}" data-wstoggle><span class="knob"></span><span class="wl">Workshop</span></button>${withNote ? `<span class="ws-note">Key card and clue planner while you give clues. Only you see this.</span>` : ""}`;
+}
+function renderWorkshop(me, giving) {
+  const ws = document.getElementById("workshop");
+  if (!ws) return;
+  renderWsSwitch("wsGame", me, false);
+  if (!giving || !gameData || !gameData.board || !wsOn()) { if (wsPick.size) { wsPick.clear(); markTargets(); } ws.innerHTML = ""; return; }
+  const board = gameData.board, team = me.team, other = team === "red" ? "blue" : "red";
+  [...wsPick].forEach(i => { if (board[i].revealed) wsPick.delete(i); });
+  const mine = [], avoid = [];
+  board.forEach((c, i) => { if (c.revealed) return; const col = cardColorsData[i]; if (col === team) mine.push(i); else if (col === "black" || col === other) avoid.push(i); });
+  avoid.sort((a, b) => (cardColorsData[a] === "black" ? -1 : 0) - (cardColorsData[b] === "black" ? -1 : 0));
+  const key = board.map((c, i) => `<i class="kc-${cardColorsData[i] || "unknown"} ${c.revealed ? "used" : ""} ${wsPick.has(i) ? "pick" : ""}"></i>`).join("");
+  ws.innerHTML = `<div class="ws-key" aria-label="Key card"><small>Key card</small><div class="kc">${key}</div></div>
+    <div class="ws-main"><small>Your hidden agents · tap the ones this clue is for</small>
+      <div class="ws-chips">${mine.map(i => `<button type="button" class="ws-chip ${team} ${wsPick.has(i) ? "on" : ""}" data-ws="${i}">${escapeHtml(board[i].word)}</button>`).join("")}</div>
+      <p class="ws-sum">${wsPick.size ? `Aiming at <b>${wsPick.size}</b>: the number is set to ${wsPick.size}` : "Pick a few to plan a clue"}</p>
+      <small>Steer clear of</small><div class="ws-avoid">${avoid.map(i => `<span class="av ${cardColorsData[i]}">${escapeHtml(board[i].word)}</span>`).join("")}</div>
+    </div>`;
+  markTargets();
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-wstoggle]");
+  if (t) {
+    try { localStorage.setItem("cnWorkshop", wsOn() ? "0" : "1"); } catch (err) {}
+    const me = gameData && (gameData.players || {})[uid];
+    renderWsSwitch("wsLobby", me, true);
+    if (gameData && gameData.status === "playing") renderWorkshop(me, !!(me && me.isSpymaster && me.team === gameData.currentTurn && !gameData.clue));
+    return;
+  }
+  const c = e.target.closest("[data-ws]"); if (!c) return;
+  const i = +c.dataset.ws;
+  wsPick.has(i) ? wsPick.delete(i) : wsPick.add(i);
+  if (wsPick.size) document.getElementById("clueNumberInput").value = Math.min(9, wsPick.size);
+  const me = (gameData.players || {})[uid];
+  renderWorkshop(me, true);
+});
+
 </script>
 </body>
 </html>
