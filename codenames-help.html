@@ -2,312 +2,912 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>How to Play — Codenames</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>How to Play · Codenames</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&family=Share+Tech+Mono&family=Chakra+Petch:wght@500;700&family=Bungee&family=Outfit:wght@400;600;700;800&display=swap">
 <style>
-  :root {
-    --bg: #14161a;
-    --panel: #1e2127;
-    --panel2: #23262c;
-    --line: #2c3037;
-    --text: #e9e7e2;
-    --muted: #8b8f98;
-    --gold: #c9a24b;
-    --red: #b5504f;
-    --blue: #4f7fb5;
-    --yellow: #c9a24b;
-    --black: #17181b;
-    --green: #4f9b6e;
+  /* ================= THEMES =================
+     Each theme is a set of variables on #app, #bg and the reveal layer.
+     casefile = spy dossier · nightops = control room · spyreel = 60s film poster */
+  .t-casefile {
+    --base:#211c17; --bgImg: radial-gradient(circle at 30% 12%, #3d342b, #211c17 62%, #17130f);
+    --fg:#efe6d2; --mute:#b9ab8f; --panel:#352e26; --panelBd:1px solid #4d4436; --r:6px;
+    --hi:#c0392b; --onHi:#fff7e8; --red:#c0392b; --blue:#2f5d8a; --neu:#a8916a; --ass:#1a1512;
+    --redT:#ecd3c9; --blueT:#d2dde7; --neuT:#e6dabd; --assT:#c9bfae;
+    --display:"Special Elite", "Courier New", monospace; --body:"Courier Prime", "Courier New", monospace; --ls:.02em;
+    --paper:#efe3c6; --paperInk:#2b2116; --paperBd:1px solid #c9b78f;
+    --card:#efe3c6; --cardInk:#2b2116; --cardBd:1px solid #c9b78f; --cardR:3px; --cardSh:0 2px 0 #b5a27a, 0 4px 8px rgba(0,0,0,.45);
+    --inBg:#f5ecd6; --inInk:#2b2116; --inBd:1px solid #c9b78f;
   }
+  .t-nightops {
+    --base:#04090d; --bgImg: radial-gradient(circle at 50% 0%, #0f2d3e, #04090d 70%);
+    --fg:#cfeaf2; --mute:#7fa6b3; --panel:#0b1e2a; --panelBd:1px solid #1d4256; --r:4px;
+    --hi:#3ee6c4; --onHi:#04231d; --red:#ff5d6c; --blue:#4cb4ff; --neu:#c9b26b; --ass:#e9e9e9;
+    --redT:rgba(255,93,108,.16); --blueT:rgba(76,180,255,.16); --neuT:rgba(201,178,107,.13); --assT:rgba(233,233,233,.22);
+    --display:"Chakra Petch", "Arial Narrow", sans-serif; --body:"Share Tech Mono", ui-monospace, monospace; --ls:.1em;
+    --paper:#06161f; --paperInk:#cfeaf2; --paperBd:1px solid #1d4256;
+    --card:#0b1d29; --cardInk:#bfe9f5; --cardBd:1px solid #1f5368; --cardR:3px; --cardSh:inset 0 0 12px rgba(62,230,196,.08);
+    --inBg:#06161f; --inInk:#3ee6c4; --inBd:1px solid #1f5368;
+  }
+  .t-spyreel {
+    --base:#f2e8d5; --bgImg: radial-gradient(circle at 50% 112%, #ff6b35 0 18%, #f2e8d5 18.4% 25%, #e9c46a 25.4% 32%, #f2e8d5 32.4%);
+    --fg:#1d1b1a; --mute:#6b625a; --panel:#fff8ea; --panelBd:2px solid #1d1b1a; --r:14px;
+    --hi:#ff6b35; --onHi:#1d1b1a; --red:#e63946; --blue:#1d6fb8; --neu:#e9c46a; --ass:#1d1b1a;
+    --redT:#fbd5d8; --blueT:#d3e5f5; --neuT:#f8ebc4; --assT:#cfc8bd;
+    --display:"Bungee", Impact, sans-serif; --body:"Outfit", system-ui, sans-serif; --ls:0;
+    --paper:#1d1b1a; --paperInk:#f2e8d5; --paperBd:2px solid #1d1b1a;
+    --card:#fffaf0; --cardInk:#1d1b1a; --cardBd:2px solid #1d1b1a; --cardR:10px; --cardSh:3px 3px 0 #1d1b1a;
+    --inBg:#fffaf0; --inInk:#1d1b1a; --inBd:2px solid #1d1b1a;
+  }
+
+  /* home = the neutral front door, before anyone is in a room */
+  .t-home {
+    --base:#151821; --bgImg: radial-gradient(circle at -10% -5%, rgba(225,72,62,.42), transparent 48%), radial-gradient(circle at 110% 105%, rgba(52,124,214,.42), transparent 48%), #151821;
+    --fg:#eef0f6; --mute:#9ba4b8; --panel:rgba(255,255,255,.06); --panelBd:1px solid rgba(255,255,255,.12); --r:14px;
+    --hi:#f4f5f8; --onHi:#151821; --red:#e1483e; --blue:#347cd6; --neu:#c9b98f; --ass:#0c0d12;
+    --redT:#f6d3cf; --blueT:#d1e1f5; --neuT:#ece4cf; --assT:#c8c8c8;
+    --display:"Outfit", system-ui, sans-serif; --body:"Outfit", system-ui, sans-serif; --ls:.04em;
+    --paper:#f4f5f8; --paperInk:#151821; --paperBd:1px solid #d6d9e2;
+    --card:#f4f5f8; --cardInk:#151821; --cardBd:1px solid #d6d9e2; --cardR:8px; --cardSh:0 3px 0 #c3c7d2;
+    --inBg:rgba(0,0,0,.25); --inInk:#eef0f6; --inBd:1px solid rgba(255,255,255,.18);
+  }
+  .t-home .hdr h1 { font-weight: 800; background: linear-gradient(90deg, #ff6a5e, #f4f5f8 50%, #5c9cf0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .t-home .card { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .t-home .btn { font-weight: 800; letter-spacing: .03em; }
+  .home-only { display: none; }
+  .t-home .home-only { display: block; }
+  .home-art { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; max-width: 250px; margin: 4px auto 16px; }
+  .home-art i { aspect-ratio: 1.45; border-radius: 6px; background: #f4f5f8; box-shadow: 0 3px 0 #b9bfcc; opacity: 0; animation: homeDeal .5s cubic-bezier(.3,1.4,.5,1) forwards; }
+  .home-art i.r { background: #e1483e; box-shadow: 0 3px 0 #9c2a22; } .home-art i.b { background: #347cd6; box-shadow: 0 3px 0 #1f4f8e; }
+  .home-art i.n { background: #d9ccaa; box-shadow: 0 3px 0 #a8996f; } .home-art i.k { background: #0c0d12; box-shadow: 0 3px 0 #000; }
+  @keyframes homeDeal { from { opacity: 0; transform: translateY(-10px) scale(.8); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .home-art i { animation: none; opacity: 1; } }
+
+  /* ================= BASE ================= */
   * { box-sizing: border-box; }
+  html { background: #211c17; }
   body {
-    margin: 0;
-    min-height: 100vh;
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    padding: 20px 16px 60px;
+    margin: 0; min-height: 100vh;
+    padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 32px max(14px, env(safe-area-inset-left));
+    -webkit-text-size-adjust: 100%;
   }
-  .wrap { max-width: 640px; margin: 0 auto; }
-  a.back { display: inline-block; color: var(--muted); text-decoration: none; font-size: 0.85rem; margin-bottom: 14px; }
-  h1 { font-size: 1.5rem; color: var(--gold); margin: 0 0 6px 0; }
-  p.sub { color: var(--muted); font-size: 0.92rem; margin: 0 0 22px 0; line-height: 1.5; }
-  h2 { font-size: 1.1rem; color: var(--gold); margin: 30px 0 12px 0; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
-  .card p { margin: 0 0 8px 0; font-size: 0.92rem; line-height: 1.55; }
-  .card p:last-child { margin-bottom: 0; }
-  em { color: var(--gold); font-style: normal; }
+  #bg { position: fixed; inset: 0; z-index: -1; background: var(--bgImg); }
+  .t-nightops#bg::after, .rv.t-nightops::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px);
+  }
+  #app, .app-clone { max-width: 520px; margin: 0 auto; color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.4; }
 
-  /* teams */
-  .teams { display: flex; gap: 10px; margin-bottom: 14px; }
-  .team { flex: 1; border-radius: 12px; padding: 14px; border: 1px solid var(--line); }
-  .team.red { background: rgba(181,80,79,0.12); border-color: rgba(181,80,79,0.5); }
-  .team.blue { background: rgba(79,127,181,0.12); border-color: rgba(79,127,181,0.5); }
-  .team h3 { margin: 0 0 6px 0; font-size: 1rem; }
-  .team.red h3 { color: var(--red); }
-  .team.blue h3 { color: var(--blue); }
-  .team p { margin: 0; font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+  /* text that changes per theme */
+  [data-t] { display: none; }
+  .t-home [data-t=home], .t-casefile [data-t=casefile], .t-nightops [data-t=nightops], .t-spyreel [data-t=spyreel] { display: inline; }
 
-  /* roles */
-  .role { border-left: 4px solid var(--gold); background: var(--panel); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .role h3 { margin: 0 0 6px 0; font-size: 1.05rem; color: var(--gold); }
-  .role.ops { border-left-color: var(--text); }
-  .role.ops h3 { color: var(--text); }
-  .role p { margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
+  /* reveal layer: the new theme spreading out from the tapped button */
+  .rv { position: fixed; inset: 0; z-index: 1500; overflow: hidden; pointer-events: none; background: var(--bgImg); }
 
-  /* tile legend */
-  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .tile-row { display: flex; gap: 10px; align-items: flex-start; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
-  .mini {
-    flex: 0 0 auto; width: 58px; aspect-ratio: 1.15 / 1; border-radius: 7px;
+  .hdr { display: flex; align-items: center; gap: 10px; margin: 2px 0 12px; height: 46px; }
+  .hdr h1 { margin: 0; font: 400 26px/28px var(--display); height: 28px; white-space: nowrap; letter-spacing: var(--ls); color: var(--hi); }
+  .hdr .sub { margin: 2px 0 0; font-size: 12px; line-height: 16px; height: 16px; color: var(--mute); }
+  .help {
+    margin-left: auto; flex: none; width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; text-decoration: none;
+    background: var(--panel); border: var(--panelBd); color: var(--hi); font: 700 17px var(--display);
+  }
+  .t-nightops .hdr h1 { text-shadow: 0 0 14px rgba(62,230,196,.45); }
+  .t-spyreel .hdr h1 { text-shadow: 2px 2px 0 #1d1b1a; }
+  .t-spyreel .help { box-shadow: 2px 2px 0 #1d1b1a; }
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+  .card { background: var(--panel); border: var(--panelBd); border-radius: var(--r); padding: 12px; margin-bottom: 10px; }
+  .t-spyreel .card { box-shadow: 3px 3px 0 #1d1b1a; }
+  .paper { background: var(--paper); color: var(--paperInk); border: var(--paperBd); border-radius: var(--r); }
+  .lab { font-size: 11px; line-height: 14px; min-height: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); margin: 0 0 7px; }
+  .small { font-size: 12px; color: var(--mute); }
+  .center { text-align: center; }
+
+  input[type=text], textarea, input[type=number] {
+    width: 100%; background: var(--inBg); border: var(--inBd); color: var(--inInk);
+    padding: 11px; border-radius: max(3px, calc(var(--r) - 4px)); font: 16px var(--body); margin: 0 0 8px;
+  }
+  input::placeholder, textarea::placeholder { color: var(--inInk); opacity: .45; }
+  input:focus, textarea:focus { outline: 2px solid var(--hi); outline-offset: 1px; }
+  textarea { min-height: 90px; resize: vertical; }
+
+  .btn {
+    display: block; width: 100%; min-height: 44px; margin: 0 0 8px; padding: 0 14px; line-height: 20px;
+    border: 0; border-radius: var(--r); background: var(--hi); color: var(--onHi);
+    font: 700 15px var(--body); letter-spacing: .02em; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .btn.sec { background: var(--panel); color: var(--fg); border: var(--panelBd); }
+  .btn.red { background: var(--red); color: #fff; }
+  .btn.blue { background: var(--blue); color: #fff; }
+  .btn.on { box-shadow: inset 0 0 0 2px var(--hi); }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .btn:focus-visible { outline: 3px solid var(--hi); outline-offset: 2px; }
+  .t-casefile .btn:not(.sec) { text-transform: uppercase; letter-spacing: .08em; }
+  .t-nightops .btn { text-transform: uppercase; letter-spacing: .12em; }
+  .t-nightops .btn:not(.sec):not(.red):not(.blue) { box-shadow: 0 0 16px rgba(62,230,196,.35); }
+  .t-nightops .btn.red, .t-nightops .btn.blue { background: transparent; border: 1px solid currentColor; }
+  .t-nightops .btn.red { color: var(--red); } .t-nightops .btn.blue { color: var(--blue); }
+  .t-spyreel .btn { border: 2px solid #1d1b1a; box-shadow: 3px 3px 0 #1d1b1a; }
+  .t-spyreel .btn:active:not(:disabled) { transform: translate(2px,2px); box-shadow: 1px 1px 0 #1d1b1a; }
+
+  /* ================= LOBBY ================= */
+  .code { position: relative; text-align: center; padding: 10px; margin-bottom: 14px; height: 86px; }
+  .code small { display: block; font-size: 11px; line-height: 14px; height: 14px; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .code b { display: block; font: 400 38px/48px var(--display); height: 48px; margin-top: 2px; letter-spacing: .2em; padding-left: .2em; }
+  .t-casefile .code { transform: rotate(-1deg); box-shadow: 0 4px 10px rgba(0,0,0,.4); }
+  .t-casefile .code::after {
+    content: "CONFIDENTIAL"; position: absolute; right: 10px; bottom: 9px; font: 10px "Special Elite", monospace; letter-spacing: .12em;
+    color: #c0392b; border: 1.5px solid #c0392b; padding: 0 4px; transform: rotate(6deg);
+  }
+  .t-nightops .code b { color: var(--hi); text-shadow: 0 0 14px rgba(62,230,196,.6); }
+  .t-spyreel .code { box-shadow: 4px 4px 0 var(--hi); }
+  .t-spyreel .code b { color: var(--hi); }
+
+  .themes { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px; margin-bottom: 6px; }
+  .th {
+    position: relative; display: flex; flex-direction: column; gap: 4px; padding: 6px; margin: 0; text-align: left; height: 112px; justify-content: flex-start;
+    border-radius: var(--r); border: var(--panelBd); background: var(--panel); color: var(--fg);
+    font-family: var(--body); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .th:disabled { cursor: default; opacity: 1; color: var(--fg); }
+  .th.on { box-shadow: 0 0 0 2px var(--hi); }
+  .t-spyreel .th { box-shadow: 3px 3px 0 #1d1b1a; }
+  .t-spyreel .th.on { box-shadow: 3px 3px 0 #1d1b1a, 0 0 0 3px var(--hi); }
+  .th .nm { font-weight: 700; font-size: 12px; letter-spacing: 0; line-height: 16px; height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .th .ds { font-size: 10.5px; line-height: 13px; height: 26px; overflow: hidden; opacity: .75; }
+  .th .tick { position: absolute; top: -8px; right: -4px; display: none; font: 700 10px var(--body); padding: 1px 6px; border-radius: 999px; background: var(--hi); color: var(--onHi); }
+  .th.on .tick { display: block; }
+  .sw { flex: none; height: 46px; border-radius: 4px; display: flex; align-items: center; justify-content: center; gap: 3px; overflow: hidden; }
+  .sw i { width: 18px; height: 14px; border-radius: 2px; display: block; }
+  .sw.home { background: radial-gradient(circle at 0% 0%, rgba(225,72,62,.6), transparent 60%), radial-gradient(circle at 100% 100%, rgba(52,124,214,.6), transparent 60%), #151821; }
+  .sw.home i { background: #f4f5f8; border-radius: 3px; box-shadow: 0 2px 0 #b9bfcc; }
+  .sw.home i:nth-child(1) { background: #e1483e; box-shadow: 0 2px 0 #9c2a22; } .sw.home i:nth-child(3) { background: #347cd6; box-shadow: 0 2px 0 #1f4f8e; }
+  .sw.casefile { background: radial-gradient(circle at 30% 20%, #3a322a, #211c17); }
+  .sw.casefile i { background: #efe3c6; transform: rotate(-4deg); box-shadow: 0 1px 0 #b5a27a; }
+  .sw.casefile i:nth-child(2) { transform: rotate(3deg); background: #e7cfc6; outline: 1px solid #c0392b; }
+  .sw.nightops { background: radial-gradient(circle at 50% 0%, #0e2b3b, #04090d); }
+  .sw.nightops i { background: #0b1d29; border: 1px solid #1f5368; }
+  .sw.nightops i:nth-child(2) { border-color: #3ee6c4; box-shadow: 0 0 6px #3ee6c4; }
+  .sw.spyreel { background: radial-gradient(circle at 50% 130%, #ff6b35 0 30%, #e9c46a 30.5% 48%, #f2e8d5 48.5%); }
+  .sw.spyreel i { background: #fffaf0; border: 1.5px solid #1d1b1a; box-shadow: 2px 2px 0 #1d1b1a; border-radius: 4px; }
+  .sw.spyreel i:nth-child(2) { background: #e63946; }
+  .note { font-size: 12px; line-height: 16px; min-height: 16px; color: var(--mute); text-align: center; margin: 0 0 14px; }
+
+  .teams { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin-bottom: 10px; }
+  .team { border-radius: var(--r); border: var(--panelBd); background: var(--panel); padding: 9px; display: flex; flex-direction: column; }
+  .team h3 { margin: 0 0 6px; font: 400 16px/20px var(--display); height: 20px; white-space: nowrap; overflow: hidden; letter-spacing: var(--ls); }
+  .team.red h3 { color: var(--red); } .team.blue h3 { color: var(--blue); }
+  .team .list { flex: 1; min-height: 30px; }
+  .team .btn { margin: 8px 0 0; min-height: 40px; font-size: 14px; }
+  .t-casefile .team { background: var(--paper); color: var(--paperInk); border: var(--paperBd); box-shadow: 0 3px 8px rgba(0,0,0,.35); }
+  .t-casefile .team.red { transform: rotate(-.7deg); } .t-casefile .team.blue { transform: rotate(.7deg); }
+  .t-nightops .team.red { border-color: rgba(255,93,108,.55); background: rgba(255,93,108,.06); }
+  .t-nightops .team.blue { border-color: rgba(76,180,255,.55); background: rgba(76,180,255,.06); }
+  .t-spyreel .team { box-shadow: 3px 3px 0 #1d1b1a; }
+  .pl { display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 18px; height: 26px; min-width: 0; }
+  .pl .dot { width: 20px; height: 20px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font: 700 11px var(--body); color: #fff; }
+  .red .dot { background: var(--red); } .blue .dot { background: var(--blue); }
+  .t-nightops .pl .dot { color: #04090d; }
+  .pl .pn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .pl.me .pn { font-weight: 700; }
+  .pl.me .dot { box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px var(--hi); }
+  .t-casefile .pl.me .dot { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--paperInk); }
+  .pl em { margin-left: auto; font-style: normal; font-size: 10px; opacity: .75; flex: none; }
+  .empty { font-size: 12px; line-height: 26px; height: 26px; opacity: .6; margin: 0; }
+  .toggle-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  #lobbyWarning { line-height: 16px; min-height: 64px; margin: 8px 0; }
+
+  /* ================= GAME ================= */
+  .status { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; font-size: 13px; }
+  .turn { font-weight: 700; }
+  .turn.red { color: var(--red); } .turn.blue { color: var(--blue); }
+  .role { color: var(--mute); text-align: right; font-size: 12px; }
+  .score { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 8px; align-items: center; margin-bottom: 10px; }
+  .tile { text-align: center; padding: 7px 6px; border-radius: var(--r); background: var(--panel); border: var(--panelBd); transition: box-shadow .3s; }
+  .tile.red { --tc: var(--red); } .tile.blue { --tc: var(--blue); }
+  .tile .nm { display: block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--tc); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tile b { display: block; font: 400 28px/1.05 var(--display); color: var(--tc); }
+  .tile small { font-size: 10px; color: var(--mute); }
+  .tile.now { box-shadow: 0 0 0 2px var(--tc); }
+  .t-spyreel .tile { box-shadow: 3px 3px 0 #1d1b1a; }
+  .t-spyreel .tile.now { box-shadow: 3px 3px 0 #1d1b1a, 0 0 0 3px var(--tc); }
+  .t-casefile .tile { background: var(--paper); border: var(--paperBd); }
+  .t-casefile .tile small { color: #7a6a52; }
+  .t-nightops .tile.now { box-shadow: 0 0 0 1px var(--tc), 0 0 14px var(--tc); }
+  .pips { display: flex; gap: 3px; justify-content: center; flex-wrap: wrap; margin-top: 4px; color: var(--tc); }
+  .pips i { width: 7px; height: 7px; border-radius: 2px; background: currentColor; transition: opacity .4s; }
+  .pips i.gone { opacity: .16; }
+  .vs { font: 400 13px var(--display); color: var(--mute); }
+
+  .clue { position: relative; text-align: center; padding: 10px 12px; margin-bottom: 10px; min-height: 64px; }
+  .clue .lab { color: inherit; opacity: .7; margin: 0 0 2px; }
+  .clue .w { font: 400 26px/1.15 var(--display); letter-spacing: var(--ls); word-break: break-word; }
+  .clue .n { margin: 2px 0 0; font-size: 12px; opacity: .8; }
+  .clue.waiting .w { font: 400 15px/1.3 var(--body); opacity: .75; padding: 6px 0; }
+  .t-casefile .clue { transform: rotate(-1deg); box-shadow: 0 4px 10px rgba(0,0,0,.4); }
+  .t-casefile .clue:not(.waiting)::after {
+    content: "TELEGRAM"; position: absolute; right: 8px; top: 6px; font: 9px "Special Elite", monospace; letter-spacing: .15em;
+    color: #c0392b; border: 1px solid #c0392b; padding: 0 4px; transform: rotate(4deg);
+  }
+  .t-nightops .clue .w { color: var(--hi); text-shadow: 0 0 10px rgba(62,230,196,.5); }
+  .t-nightops .clue:not(.waiting) .w::after { content: "_"; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .t-spyreel .clue { box-shadow: 4px 4px 0 var(--hi); }
+  .t-spyreel .clue .w { color: var(--hi); }
+  .giverow { display: grid; grid-template-columns: minmax(0,1fr) 74px; gap: 8px; }
+  .giverow input[type=number] { text-align: center; }
+
+  .board { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 6px; margin-bottom: 10px; perspective: 800px; }
+  .cn-card {
+    position: relative; width: 100%; margin: 0; aspect-ratio: 1.12 / 1; padding: 3px; overflow: hidden;
+    border-radius: var(--cardR); border: var(--cardBd); background: var(--card); color: var(--cardInk); box-shadow: var(--cardSh);
+    font: 700 clamp(9px, 2.55vw, 12.5px)/1.05 var(--body); text-transform: uppercase; letter-spacing: .01em;
     display: flex; align-items: center; justify-content: center; text-align: center;
-    font-size: 0.55rem; font-weight: 800; text-transform: uppercase; color: #14161a;
-    box-shadow: 0 0 0 2px rgba(255,255,255,0.08);
+    cursor: pointer; transition: transform .18s, box-shadow .18s, opacity .3s; -webkit-tap-highlight-color: transparent;
   }
-  .mini.red { background: var(--red); }
-  .mini.blue { background: var(--blue); }
-  .mini.yellow { background: var(--yellow); }
-  .mini.black { background: var(--black); color: #fff; font-size: 1.3rem; box-shadow: 0 0 0 2px #000, 0 0 12px rgba(255,90,31,0.35); }
-  .mini.plain { background: #f2f0ea; }
-  .tile-row h4 { margin: 0 0 3px 0; font-size: 0.9rem; }
-  .tile-row p { margin: 0; font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
+  .cn-card:disabled { cursor: default; color: var(--cardInk); }
+  .cn-card .tx { position: relative; z-index: 2; word-break: break-word; }
+  .cn-card .key { position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .k-red { --kc: var(--red); --kt: var(--redT); } .k-blue { --kc: var(--blue); --kt: var(--blueT); }
+  .k-yellow { --kc: var(--neu); --kt: var(--neuT); } .k-black { --kc: var(--ass); --kt: var(--assT); }
+  .cn-card.show-key .key { opacity: 1; box-shadow: inset 0 0 0 3px var(--kc); background: var(--kt); }
+  .cn-card.show-key.k-black .key { background: repeating-linear-gradient(45deg, var(--kt) 0 5px, transparent 5px 9px); }
+  .cn-card.armed { transform: translateY(-3px) scale(1.05); box-shadow: 0 0 0 3px var(--hi), 0 8px 16px rgba(0,0,0,.45); z-index: 3; }
+  .cn-card.pending { opacity: .55; }
+  .cn-card .face { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 2px; opacity: 0; pointer-events: none; }
+  .cn-card.done .face { opacity: 1; }
+  .cn-card .face svg { width: 15px; height: 15px; flex: none; }
+  .cn-card .fw { font-size: .82em; line-height: 1.05; word-break: break-word; }
 
-  /* numbered steps */
-  .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
-  .steps li { counter-increment: step; position: relative; padding-left: 38px; margin-bottom: 16px; font-size: 0.92rem; line-height: 1.5; }
-  .steps li:last-child { margin-bottom: 0; }
-  .steps li::before {
-    content: counter(step); position: absolute; left: 0; top: 0;
-    width: 26px; height: 26px; border-radius: 50%;
-    background: var(--panel2); border: 1px solid var(--gold); color: var(--gold);
-    font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; justify-content: center;
+  /* Classic: clean cards that flip to solid team colours */
+  .t-home .cn-card { font-weight: 700; }
+  .t-home .cn-card.done .tx { opacity: 0; }
+  .t-home .cn-card.done { color: #fff; }
+  .t-home .cn-card.done.k-red { background: var(--red); border-color: #9c2a22; } .t-home .cn-card.done.k-blue { background: var(--blue); border-color: #1f4f8e; }
+  .t-home .cn-card.done.k-yellow { background: #d9ccaa; color: #151821; } .t-home .cn-card.done.k-black { background: #0c0d12; border-color: #000; }
+  .t-home .win { box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .t-home .win .stampline { color: var(--wc); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+  .t-home .ov { background: rgba(12,14,20,.9); color: #eef0f6; }
+  .t-home .ov .big { font: 800 clamp(34px, 11vw, 56px)/1.05 "Outfit", sans-serif; letter-spacing: .02em; color: #fff; }
+  .t-home .ov .big.red { color: #ff6a5e; } .t-home .ov .big.blue { color: #5c9cf0; }
+
+  /* Case File: crooked index cards, rubber stamps */
+  .t-casefile .cn-card:not(.armed):nth-child(3n) { transform: rotate(-1.2deg); }
+  .t-casefile .cn-card:not(.armed):nth-child(4n) { transform: rotate(1deg); }
+  .t-casefile .cn-card.done .tx { opacity: .25; }
+  .t-casefile .cn-card.done.k-red { background: var(--redT); } .t-casefile .cn-card.done.k-red .face { color: #a52a1e; }
+  .t-casefile .cn-card.done.k-blue { background: var(--blueT); } .t-casefile .cn-card.done.k-blue .face { color: #20466d; }
+  .t-casefile .cn-card.done.k-yellow { background: var(--neuT); } .t-casefile .cn-card.done.k-yellow .face { color: #7a6542; }
+  .t-casefile .cn-card.done.k-black { background: #231d18; color: #efe3c6; } .t-casefile .cn-card.done.k-black .face { color: #e04a3a; }
+  .t-casefile .stamp {
+    font: 400 clamp(7px, 2vw, 10px)/1.05 "Special Elite", monospace; border: 2px solid currentColor; border-radius: 2px;
+    padding: 1px 3px; transform: rotate(-12deg); background: rgba(255,255,255,.18);
+  }
+  /* Night Ops: terminal tiles that decrypt */
+  .t-nightops .board.live::after {
+    content: ""; position: absolute; left: 0; right: 0; height: 40px; top: -40px; pointer-events: none; z-index: 4;
+    background: linear-gradient(180deg, transparent, rgba(62,230,196,.12), transparent); animation: sweep 4.5s linear infinite;
+  }
+  @keyframes sweep { to { top: 100%; } }
+  .t-nightops .cn-card.done .tx { opacity: 0; }
+  .t-nightops .cn-card.done.k-red { background: rgba(255,93,108,.18); border-color: #ff5d6c; box-shadow: 0 0 12px rgba(255,93,108,.45); color: #ffd4d9; }
+  .t-nightops .cn-card.done.k-blue { background: rgba(76,180,255,.18); border-color: #4cb4ff; box-shadow: 0 0 12px rgba(76,180,255,.45); color: #d6eeff; }
+  .t-nightops .cn-card.done.k-yellow { background: rgba(201,178,107,.12); border-color: #7d6d3d; color: #cbbd8c; }
+  .t-nightops .cn-card.done.k-black { background: #e9e9e9; color: #07131c; }
+  .t-nightops .face small { font-size: 7.5px; letter-spacing: .16em; opacity: .85; }
+  /* Spy Reel: chunky cards that spin over into poster tiles */
+  .t-spyreel .cn-card { font-weight: 800; }
+  .t-spyreel .cn-card.done .tx { opacity: 0; }
+  .t-spyreel .cn-card.done { color: #fffaf0; }
+  .t-spyreel .cn-card.done.k-red { background: #e63946; } .t-spyreel .cn-card.done.k-blue { background: #1d6fb8; }
+  .t-spyreel .cn-card.done.k-yellow { background: #e9c46a; color: #1d1b1a; } .t-spyreel .cn-card.done.k-black { background: #1d1b1a; }
+
+  .hint { text-align: center; font-size: 12px; color: var(--mute); margin: -2px 0 10px; }
+  .log-entry { font-size: 12.5px; color: var(--mute); padding: 5px 0; border-bottom: 1px dashed var(--line, rgba(128,128,128,.3)); }
+  .log-entry:last-child { border-bottom: none; }
+
+  /* ================= ENDED ================= */
+  .win { text-align: center; padding: 18px 14px 14px; margin-bottom: 12px; position: relative; overflow: hidden; }
+  .win.red { --wc: var(--red); } .win.blue { --wc: var(--blue); }
+  .win .stampline { display: inline-block; font: 400 24px/1.1 var(--display); color: var(--wc); }
+  .win h2 { margin: 10px 0 4px; font: 400 22px/1.15 var(--display); letter-spacing: var(--ls); }
+  .win p { margin: 0; font-size: 13px; opacity: .8; }
+  .t-casefile .win { box-shadow: 0 6px 14px rgba(0,0,0,.45); }
+  .t-casefile .win .stampline { border: 4px solid currentColor; padding: 2px 12px; transform: rotate(-6deg); text-transform: uppercase; font-size: 28px; }
+  .t-nightops .win .stampline { color: var(--hi); letter-spacing: .16em; text-transform: uppercase; text-shadow: 0 0 14px rgba(62,230,196,.6); }
+  .t-nightops .win h2 { color: var(--wc); text-transform: uppercase; }
+  .t-spyreel .win { box-shadow: 5px 5px 0 var(--hi); }
+  .t-spyreel .win .stampline { color: var(--hi); text-transform: uppercase; font-size: 22px; }
+  .t-spyreel .win h2 { color: #f2e8d5; }
+
+  /* ================= OVERLAYS (assassin / win) ================= */
+  .ov { position: fixed; inset: 0; z-index: 2000; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; cursor: pointer; transition: opacity .5s; overflow: hidden; }
+  .ov.on { display: flex; }
+  .ov.fading { opacity: 0; }
+  .ov .big { position: relative; z-index: 2; text-transform: uppercase; }
+  .ov .osub { position: relative; z-index: 2; margin-top: 18px; font-size: 16px; max-width: 320px; }
+  .ov .skip { position: absolute; z-index: 2; bottom: max(18px, env(safe-area-inset-bottom)); left: 0; right: 0; font-size: 12px; opacity: .6; }
+  .t-casefile .ov { background: rgba(20,14,10,.86); color: #efe6d2; }
+  .t-casefile .ov .big { font: 400 clamp(36px, 12vw, 60px)/1 "Special Elite", monospace; color: #e04a3a; border: 6px solid currentColor; border-radius: 6px; padding: 6px 16px; transform: rotate(-12deg); background: rgba(255,240,220,.06); }
+  .t-nightops .ov { background: rgba(2,8,12,.92); color: #cfeaf2; }
+  .t-nightops .ov .big { font: 700 clamp(26px, 8.5vw, 44px)/1.15 "Chakra Petch", sans-serif; letter-spacing: .18em; color: #ff5d6c; text-shadow: 0 0 18px currentColor; }
+  .t-spyreel .ov { background: transparent; color: #f2e8d5; }
+  .t-spyreel .ov .big { font: 400 clamp(28px, 9vw, 44px)/1.05 "Bungee", sans-serif; color: #ff6b35; text-shadow: 3px 3px 0 #1d1b1a; }
+  .t-spyreel .ov .skip { color: #1d1b1a; }
+  .iris { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, transparent 0 var(--ir, 150%), #1d1b1a calc(var(--ir, 150%) + .5%)); }
+  .barrel { position: relative; z-index: 2; width: 220px; height: 220px; border-radius: 50%; background: repeating-radial-gradient(circle, #fff 0 7px, #ddd 7px 14px); box-shadow: 0 0 0 7px #1d1b1a; display: flex; align-items: center; justify-content: center; }
+  .t-spyreel .barrel .big { font-size: 30px; }
+  .rings { position: absolute; inset: -30%; background: repeating-radial-gradient(circle at 50% 50%, var(--wc) 0 30px, #f2e8d5 30px 60px); opacity: .95; }
+  .titlebox { position: relative; z-index: 2; background: #1d1b1a; padding: 16px 20px; border-radius: 14px; box-shadow: 6px 6px 0 #ff6b35; }
+  .titlebox .osub { margin: 10px auto 0; color: #f2e8d5; font-weight: 800; }
+
+  #fxCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 2001; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .t-nightops .board.live::after, .t-nightops .clue .w::after { animation: none; }
+    .cn-card, .tile, .pips i { transition: none; }
   }
 
-  /* clue example */
-  .clue-demo { text-align: center; background: var(--panel2); border-radius: 10px; padding: 14px; margin: 4px 0 12px; }
-  .clue-demo .label { font-size: 0.75rem; color: var(--muted); }
-  .clue-demo .word { font-size: 1.5rem; font-weight: 800; color: var(--gold); letter-spacing: 1px; }
-  .clue-demo .num { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
-  .demo-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
-  .demo-board .mini { width: auto; }
-  .demo-board .hit { box-shadow: 0 0 0 3px var(--gold); }
+  /* ================= BIG SCREENS AND FOLDABLES ================= */
+  body.duo { padding: 0; height: 100dvh; overflow: hidden; }
+  body.duo #app { max-width: none; height: 100dvh; display: flex; flex-direction: column; padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); }
+  body.duo .hdr { flex: none; width: 100%; }
+  body.duo .screen.active { flex: 1; min-height: 0; width: 100%; }
+  body.duo #screen-landing.active, body.duo #screen-ended.active { max-width: 560px; margin: 0 auto; overflow-y: auto; }
+  body.duo-laptop #app:has(#screen-game.active) .hdr, body.duo-book #app:has(#screen-game.active) .hdr { display: none; }
 
-  /* turn enders */
-  .enders { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .ender { background: var(--panel2); border-radius: 10px; padding: 10px 12px; font-size: 0.85rem; line-height: 1.4; }
-  .ender .icon { font-size: 1.2rem; display: block; margin-bottom: 4px; }
-  .ender strong { color: var(--text); }
-  .ender span.d { color: var(--muted); }
+  /* ---------- game: the board is sized to whatever room it has ---------- */
+  body.duo #screen-game.active { display: grid; gap: 10px; }
+  body.duo .g-head { grid-area: head; min-width: 0; } body.duo .g-give { grid-area: give; min-width: 0; min-height: 0; overflow: auto; }
+  body.duo .g-show { grid-area: show; min-width: 0; } body.duo .g-act { grid-area: act; min-width: 0; }
+  body.duo .g-log { grid-area: log; min-height: 0; overflow: auto; margin: 0; }
+  body.duo .g-board { grid-area: board; container-type: size; min-height: 0; min-width: 0; display: flex; align-items: center; justify-content: center; }
+  body.duo .g-board .board { width: min(100cqw, 100cqh * 1.1); margin: 0; }
+  body.duo .g-board .cn-card { font-size: clamp(8px, min(2.3cqw, 2.4cqh), 19px); }
+  body.duo .g-give .card, body.duo .g-show .clue { margin-bottom: 0; }
+  body.duo .g-head .score { margin-bottom: 0; }
 
-  .win-box { display: flex; gap: 10px; margin-bottom: 10px; }
-  .win-box:last-child { margin-bottom: 0; }
-  .win-box .icon { font-size: 1.4rem; }
-  .win-box .txt { font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
-  .win-box .txt strong { color: var(--text); }
+  body.duo-wide #screen-game.active { grid-template-columns: minmax(0, 1fr) minmax(300px, 370px); grid-template-rows: auto auto auto minmax(0, 1fr) auto; grid-template-areas: "board head" "board show" "board give" "board log" "board act"; }
+  body.duo-tall #app { max-width: 720px; margin: 0 auto; }
+  body.duo-tall #screen-game.active { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto minmax(0, 1fr) auto minmax(0, 90px); grid-template-areas: "head" "show" "give" "board" "act" "log"; }
+  body.duo-tall .g-give { max-height: 34dvh; }
 
-  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .dos > div { border-radius: 10px; padding: 12px; font-size: 0.85rem; line-height: 1.5; }
-  .dos .ok { background: rgba(79,155,110,0.12); border: 1px solid rgba(79,155,110,0.45); }
-  .dos .no { background: rgba(181,80,79,0.12); border: 1px solid rgba(181,80,79,0.45); }
-  .dos h4 { margin: 0 0 6px 0; font-size: 0.9rem; }
-  .dos .ok h4 { color: var(--green); }
-  .dos .no h4 { color: var(--red); }
-  .dos ul { margin: 0; padding-left: 18px; color: var(--muted); }
-  .dos li { margin-bottom: 4px; }
+  /* half-folded like a laptop: the board stands up on the top half; clues, the workshop and the log sit below the crease */
+  body.duo-laptop #app { padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  body.duo-laptop #screen-game.active { gap: 0 14px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: calc(var(--segA) - max(8px, env(safe-area-inset-top)) - 8px) calc(var(--hinge) + 16px) minmax(0, 1fr); grid-template-areas: "head board show" ". . ." "give give log"; }
+  body.duo-laptop .g-act { grid-area: give; align-self: start; }
+  body.duo-laptop .g-head, body.duo-laptop .g-show { align-self: center; }
+  body.duo-laptop .g-head .score { flex-wrap: wrap; }
+  body.duo-laptop .g-head .status { flex-wrap: wrap; gap: 4px; }
 
-  .faq h4 { margin: 0 0 4px 0; font-size: 0.92rem; color: var(--text); }
-  .faq p { color: var(--muted); }
-  .faq > div { padding: 10px 0; border-bottom: 1px solid var(--line); }
-  .faq > div:first-child { padding-top: 0; }
-  .faq > div:last-child { border-bottom: none; padding-bottom: 0; }
+  /* half-folded like a book: the board on the left page, everything else on the right */
+  body.duo-book #screen-game.active { gap: 10px 0; grid-template-columns: calc(var(--segA) - max(14px, env(safe-area-inset-left)) - 10px) calc(var(--hinge) + 20px) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; grid-template-areas: "head . show" "board . give" "board . log" "act . log"; }
+  body.duo-book .g-board .cn-card { font-size: clamp(8px, min(2.6cqw, 2.4cqh), 13px); }
 
-  .tip { font-size: 0.82rem; color: var(--muted); font-style: italic; margin-top: 10px; }
+  /* ---------- the spymaster's workshop ---------- */
+  .workshop:empty { display: none; }
+  .workshop { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line, rgba(128,128,128,.35)); }
+  .workshop small { display: block; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); margin-bottom: 5px; }
+  .kc { display: grid; grid-template-columns: repeat(5, 14px); gap: 3px; padding: 5px; background: #111; border-radius: 4px; box-shadow: inset 0 0 0 2px #333; }
+  .kc i { width: 14px; height: 14px; border-radius: 2px; background: #555; }
+  .kc .kc-red { background: var(--red); } .kc .kc-blue { background: var(--blue); } .kc .kc-yellow { background: var(--neu); } .kc .kc-black { background: #000; box-shadow: inset 0 0 0 1px #888; }
+  .kc i.used { opacity: .25; } .kc i.pick { outline: 2px solid #fff; outline-offset: 1px; }
+  .ws-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+  .ws-chip { min-height: 32px; padding: 4px 10px; border-radius: 99px; border: 2px solid var(--kc, var(--hi)); background: transparent; color: var(--fg); font: 700 12px var(--body); text-transform: uppercase; letter-spacing: .03em; cursor: pointer; }
+  .ws-chip.red { --kc: var(--red); } .ws-chip.blue { --kc: var(--blue); }
+  .ws-chip.on { background: var(--kc); color: #fff; }
+  .ws-sum { margin: 0 0 8px; font-size: 12.5px; color: var(--mute); } .ws-sum b { color: var(--hi); font-size: 15px; }
+  .ws-avoid { display: flex; flex-wrap: wrap; gap: 4px; }
+  .av { padding: 2px 7px; border-radius: 4px; font: 700 11px var(--body); text-transform: uppercase; border: 1px solid; opacity: .85; }
+  .av.black { background: #000; color: #fff; border-color: #fff; } .av.red { color: var(--red); } .av.blue { color: var(--blue); }
+  .cn-card.target { outline: 3px dashed var(--hi); outline-offset: 2px; z-index: 2; }
+  body:not(.duo) .workshop { grid-template-columns: 1fr; }
+  body:not(.duo) .ws-key { display: flex; gap: 10px; align-items: center; } body:not(.duo) .ws-key small { margin: 0; }
 
-  @media (max-width: 460px) {
-    .tiles, .enders, .dos { grid-template-columns: 1fr; }
-    .teams { flex-direction: column; }
-  }
+  /* ---------- lobby: the room on one side, the teams on the other ---------- */
+  body.duo #screen-lobby.active { display: grid; gap: 14px 20px; }
+  body.duo .l-left, body.duo .l-right { min-height: 0; overflow-y: auto; min-width: 0; }
+  body.duo-wide #screen-lobby.active { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  body.duo-tall #screen-lobby.active { overflow-y: auto; display: block; }
+  body.duo-book #screen-lobby.active { gap: 0; grid-template-columns: calc(var(--segA) - max(14px, env(safe-area-inset-left)) - 10px) calc(var(--hinge) + 20px) minmax(0, 1fr); }
+  body.duo-book .l-right { grid-column: 3; }
+  body.duo-laptop #screen-lobby.active { gap: 0; grid-template-rows: calc(var(--segA) - 70px) calc(var(--hinge) + 16px) minmax(0, 1fr); }
+  body.duo-laptop .l-right { grid-row: 3; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 0 14px; align-content: start; }
+  body.duo-laptop .l-right .teams { grid-row: 1 / span 3; }
+  body.duo-laptop .l-left { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: 0 16px; align-content: center; }
+  body.duo-laptop .l-left .code { grid-row: 1 / span 3; align-self: center; }
+
+  /* ================= THEMED FOLDS ================= */
+  /* Night Ops: a laptop, literally. A monitor up top, a terminal below */
+  body.duo #app.t-nightops .g-board { padding: 12px; border: 10px solid #1a2127; border-radius: 14px 14px 6px 6px; background: repeating-linear-gradient(0deg, rgba(62,230,196,.04) 0 1px, transparent 1px 3px), #02080b; box-shadow: inset 0 0 0 1px #33414d, 0 0 26px rgba(62,230,196,.15); }
+  body.duo #app.t-nightops .g-give .card, body.duo #app.t-nightops .g-log { background: #01060a; border: 1px solid rgba(62,230,196,.4); border-radius: 4px; font-family: "Share Tech Mono", monospace; box-shadow: inset 0 0 20px rgba(62,230,196,.08); }
+  body.duo #app.t-nightops .giverow { position: relative; padding-left: 104px; }
+  body.duo #app.t-nightops .giverow::before { content: "> TRANSMIT"; position: absolute; left: 0; top: 50%; transform: translateY(-50%); color: var(--hi); font: 400 14px "Share Tech Mono", monospace; text-shadow: 0 0 8px rgba(62,230,196,.6); }
+  body.duo #app.t-nightops .g-log .log-entry { font-family: "Share Tech Mono", monospace; color: #6fd9bf; border: 0; padding: 2px 0; }
+  body.duo #app.t-nightops .g-log .log-entry::before { content: "> "; color: var(--hi); }
+  body.duo #app.t-nightops .g-log .lab::after { content: " · comms terminal"; }
+  body.duo-book #app.t-nightops .g-show .clue, body.duo-book #app.t-nightops .g-head { border-radius: 4px; }
+
+  /* Case File: a telegram and ticker tape below the crease; an open folder with a paperclip on the book fold */
+  body.duo #app.t-casefile .g-give .card { position: relative; background: #f1e4c3; color: #2a2118; border: 0; border-radius: 2px; padding-top: 34px; font-family: "Special Elite", monospace; box-shadow: 0 4px 10px rgba(0,0,0,.4); }
+  body.duo #app.t-casefile .g-give .card::before { content: "WESTERN AGENCY TELEGRAM"; position: absolute; left: 0; right: 0; top: 0; padding: 7px 12px; background: #c9a85a; color: #2a2118; font: 700 12px "Courier Prime", monospace; letter-spacing: .2em; }
+  body.duo #app.t-casefile .g-give .lab, body.duo #app.t-casefile .g-give small, body.duo #app.t-casefile .ws-sum { color: #6b5a40; }
+  body.duo #app.t-casefile .g-give input { background: transparent; border: 0; border-bottom: 2px dotted #6b5a40; color: #2a2118; font-family: "Special Elite", monospace; border-radius: 0; }
+  body.duo #app.t-casefile .ws-chip { color: #2a2118; }
+  body.duo-laptop #app.t-casefile .g-log, body.duo-wide #app.t-casefile .g-log { background: #efe3c4; color: #2a2118; border: 0; border-radius: 0; padding: 10px 16px; font-family: "Courier Prime", monospace;
+    -webkit-mask: radial-gradient(circle at 6px 7px, transparent 3px, #000 3.5px) left top / 12px 14px repeat-y, radial-gradient(circle at 6px 7px, transparent 3px, #000 3.5px) right top / 12px 14px repeat-y, linear-gradient(#000 0 0) center / calc(100% - 24px) 100% no-repeat; mask: radial-gradient(circle at 6px 7px, transparent 3px, #000 3.5px) left top / 12px 14px repeat-y, radial-gradient(circle at 6px 7px, transparent 3px, #000 3.5px) right top / 12px 14px repeat-y, linear-gradient(#000 0 0) center / calc(100% - 24px) 100% no-repeat; }
+  body.duo-laptop #app.t-casefile .g-log .log-entry, body.duo-wide #app.t-casefile .g-log .log-entry { display: inline; border: 0; color: #2a2118; text-transform: uppercase; font-size: 12px; letter-spacing: .04em; }
+  body.duo-laptop #app.t-casefile .g-log .log-entry::after, body.duo-wide #app.t-casefile .g-log .log-entry::after { content: " STOP "; font-weight: 700; color: #8b2b1f; }
+  body.duo-laptop #app.t-casefile .g-log .lab::after { content: " · ticker tape"; }
+  body.duo-book #app.t-casefile #screen-game.active { position: relative; }
+  body.duo-book #app.t-casefile #screen-game.active::after { content: ""; position: absolute; z-index: 9; top: 10px; left: calc(var(--segA) - max(14px, env(safe-area-inset-left)) + var(--hinge) / 2 - 16px); width: 22px; height: 70px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 70'%3E%3Cpath d='M6 20 V56 a5 5 0 0 0 10 0 V12 a8 8 0 0 0 -16 0 V60 a11 11 0 0 0 22 0 V22' fill='none' stroke='%23b9bec4' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; filter: drop-shadow(0 2px 2px rgba(0,0,0,.5)); }
+  body.duo-book #app.t-casefile .g-board { background: #e9dcb9; padding: 12px; border-radius: 2px; box-shadow: inset 0 0 30px rgba(120,90,40,.25); }
+  body.duo-book #app.t-casefile .g-log { background: #f3e9d2; color: #2a2118; font-family: "Special Elite", monospace; border: 0; background-image: repeating-linear-gradient(180deg, transparent 0 21px, rgba(60,90,140,.25) 21px 22px); }
+  body.duo-book #app.t-casefile .g-log .log-entry { color: #2a2118; border: 0; }
+  body.duo-book #app.t-casefile .g-log .lab::after { content: " · case notes"; }
+
+  /* Spy Reel: a cinema. The board on screen between the sprocket holes, the clue as a title card, the log as credits */
+  body.duo #app.t-spyreel .g-board { position: relative; padding: 22px 12px; background: #1d1b1a; border-radius: 4px; }
+  body.duo #app.t-spyreel .g-board::before, body.duo #app.t-spyreel .g-board::after { content: ""; position: absolute; left: 6px; right: 6px; height: 10px; background: repeating-linear-gradient(90deg, #f2e8d5 0 10px, transparent 10px 22px); border-radius: 2px; opacity: .9; }
+  body.duo #app.t-spyreel .g-board::before { top: 6px; } body.duo #app.t-spyreel .g-board::after { bottom: 6px; }
+  body.duo #app.t-spyreel .g-show .clue { background: #1d1b1a; color: #f2e8d5; border: 3px double #f2e8d5; box-shadow: none; text-align: center; }
+  body.duo #app.t-spyreel .g-show .clue .lab { color: #f2c14e; letter-spacing: .3em; }
+  body.duo #app.t-spyreel .g-show .clue .lab::before { content: "Now showing · "; }
+  body.duo #app.t-spyreel .g-show .clue .w { font-size: 34px; color: #f2c14e; }
+  body.duo #app.t-spyreel .g-log { text-align: center; background: #1d1b1a; color: #f2e8d5; border: 0; }
+  body.duo #app.t-spyreel .g-log .lab { color: #f2c14e; letter-spacing: .3em; }
+  body.duo #app.t-spyreel .g-log .lab::after { content: " · the credits"; }
+  body.duo #app.t-spyreel .g-log .log-entry { color: #f2e8d5; border: 0; text-transform: uppercase; letter-spacing: .08em; font-size: 11.5px; }
+  body.duo-book #app.t-spyreel .g-show .clue { position: relative; padding: 18px 12px; border: 0; }
+  body.duo-book #app.t-spyreel .g-show .clue::before { content: ""; position: absolute; inset: 0; border: 6px solid transparent; background: radial-gradient(circle, #fff3c4 0 2px, #f2c14e 2.6px, transparent 3.4px) 0 0 / 14px 14px border-box;
+    -webkit-mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0); animation: bulbs 1.2s steps(2) infinite; pointer-events: none; }
+  @keyframes bulbs { to { background-position: 7px 0; } }
+  body.duo-book #app.t-spyreel .g-board { padding: 26px 12px; }
+
+  /* side-by-side clue entry and workshop where the screen is wide enough */
+  body.duo-laptop #clueGiveBox, body.duo-tall #clueGiveBox { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); column-gap: 14px; align-content: start; }
+  body.duo-laptop #clueGiveBox > :not(.workshop), body.duo-tall #clueGiveBox > :not(.workshop) { grid-column: 1; }
+  body.duo-laptop #clueGiveBox .workshop, body.duo-tall #clueGiveBox .workshop { grid-column: 2; grid-row: 1 / span 4; margin: 0; padding: 0 0 0 14px; border-top: 0; border-left: 1px dashed var(--line, rgba(128,128,128,.35)); }
+  body.duo-laptop #clueGiveBox[style*="none"], body.duo-tall #clueGiveBox[style*="none"] { display: none !important; }
+  /* on the short top half the cards turn landscape, so the board can use the width */
+  body.duo-laptop .g-board .cn-card { aspect-ratio: 1.75 / 1; font-size: clamp(9px, min(1.9cqw, 4.2cqh), 17px); }
+  body.duo-laptop .g-board .board { width: min(100cqw, 100cqh * 1.72); gap: 5px; }
+  body.duo-laptop #screen-game.active { grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr) minmax(0, 1fr); }
+  body.duo-book .g-board, body.duo-wide .g-board { align-items: flex-start; }
+  body.duo-tall #screen-game.active { grid-template-rows: auto auto auto minmax(0, 1fr) auto auto; }
+  body.duo-tall .g-log { max-height: 84px; }
+
+  /* the spymaster's own workshop switch */
+  .give-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .give-hd .lab { margin: 0 0 7px; }
+  #wsLobby:not(:empty) { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 8px 10px; border-radius: var(--r); background: var(--panel); border: var(--panelBd); }
+  .ws-switch { display: inline-flex; align-items: center; gap: 7px; flex: none; min-height: 32px; padding: 0 4px; border: 0; background: none; color: var(--fg); font: 700 12px var(--body); letter-spacing: .04em; cursor: pointer; }
+  .ws-switch .knob { position: relative; width: 36px; height: 20px; border-radius: 99px; background: rgba(128,128,128,.45); transition: background .2s; }
+  .ws-switch .knob::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.4); transition: transform .2s; }
+  .ws-switch.on .knob { background: var(--hi); } .ws-switch.on .knob::after { transform: translateX(16px); }
+  .ws-note { font-size: 12px; color: var(--mute); line-height: 1.3; }
+  #app.t-casefile .g-give .ws-switch, body.duo #app.t-casefile .g-give .ws-switch { color: inherit; }
+
 </style>
+<style>
+  /* ================= HELP PAGE ================= */
+  #app.helpdoc, .app-clone.helpdocdoc { max-width: 680px; }
+  .helpdoc .back-btn { font-size: 20px; }
+  .toc { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 12px; margin: 0 0 4px; scrollbar-width: none; }
+  .toc::-webkit-scrollbar { display: none; }
+  .toc a { flex: none; padding: 6px 12px; border-radius: 99px; background: var(--panel); border: var(--panelBd); color: var(--fg); text-decoration: none; font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .t-spyreel .toc a { box-shadow: 2px 2px 0 #1d1b1a; }
+  .helpdoc h2 { font: 400 22px/1.15 var(--display); letter-spacing: var(--ls); color: var(--hi); margin: 26px 0 10px; scroll-margin-top: 12px; text-wrap: balance; }
+  .t-nightops .helpdoc h2, .t-nightops.helpdoc h2 { text-shadow: 0 0 12px rgba(62,230,196,.4); }
+  .helpdoc .card p, .helpdoc .card li { font-size: 15px; line-height: 1.5; }
+  .helpdoc .note { font-size: 13px; color: var(--mute); margin: 10px 0 0; }
+  .helpdoc .teams { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .helpdoc .team { border-radius: var(--r); padding: 12px; background: var(--panel); border: var(--panelBd); }
+  .helpdoc .team h3 { margin: 0 0 4px; font: 400 17px var(--display); letter-spacing: var(--ls); }
+  .helpdoc .team.red h3 { color: var(--red); } .helpdoc .team.blue h3 { color: var(--blue); }
+  .helpdoc .team p { margin: 0; font-size: 13.5px; color: var(--mute); }
+  .role-row { display: flex; gap: 12px; align-items: flex-start; padding: 6px 0; }
+  .role-row + .role-row { border-top: 1px dashed var(--line, rgba(128,128,128,.3)); padding-top: 10px; margin-top: 4px; }
+  .role-ic { font-size: 22px; line-height: 1.2; }
+  .steps { counter-reset: st; list-style: none; padding: 0; margin: 0; }
+  .steps li { counter-increment: st; position: relative; padding-left: 36px; margin-bottom: 12px; }
+  .steps li:last-child { margin-bottom: 0; }
+  .steps li::before { content: counter(st); position: absolute; left: 0; top: 0; width: 25px; height: 25px; border-radius: 50%; display: grid; place-items: center; font: 700 13px var(--display); color: var(--hi); border: 1.5px solid var(--hi); }
+  .bul { margin: 0; padding-left: 18px; } .bul li { margin-bottom: 5px; }
+  .helpdoc .board.demo { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 10px 0; }
+  .helpdoc .board.demo.spy { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .helpdoc .board.demo.mini3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 330px; margin: 10px auto 12px; }
+  .helpdoc .board.demo .cn-card { font-size: clamp(9px, 2.6vw, 13px); }
+  .helpdoc .board.demo.spy .cn-card { font-size: clamp(8px, 2.2vw, 12px); }
+  .legend-txt p { margin: 0 0 6px; } .cr { color: var(--red); } .cb { color: var(--blue); }
+  .btn.slim { min-height: 42px; padding: 8px 14px; font-size: 14px; }
+  .row-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .demo-msg { min-height: 40px; margin: 6px 0 10px; text-align: center; font-weight: 600; color: var(--fg); }
+  .try { border-style: dashed; }
+  .try > .lab { color: var(--hi); }
+  .helpdoc .g-show .clue { margin-bottom: 0; }
+  .helpdoc .workshop { grid-template-columns: auto minmax(0, 1fr); }
+  @media (max-width: 420px) { .helpdoc .workshop { grid-template-columns: 1fr; } .helpdoc .ws-key { display: flex; gap: 10px; align-items: center; } }
+  .ws-demo { margin-bottom: 4px; }
+  .ws-demo .giverow { display: flex; gap: 8px; margin-bottom: 8px; }
+  .ti-rows { display: grid; gap: 6px; margin: 12px 0 4px; }
+  .ti-rows div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 10px; font-size: 14.5px; }
+  .ti-rows b { color: var(--hi); font: 400 13px var(--display); letter-spacing: var(--ls); text-transform: uppercase; padding-top: 2px; }
+  .holdtabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .holdtabs button { flex: 1; min-height: 40px; padding: 6px 10px; border-radius: var(--r); border: var(--panelBd); background: transparent; color: var(--fg); font: 600 13px var(--body); cursor: pointer; }
+  .holdtabs button.on { background: var(--hi); color: var(--bg0, #111); border-color: var(--hi); }
+  .t-home .holdtabs button.on, .t-casefile .holdtabs button.on, .t-nightops .holdtabs button.on { color: #111; }
+  .phonepic { display: flex; justify-content: center; margin: 4px 0 10px; }
+  .pp { position: relative; display: flex; padding: 10px; border-radius: 22px; background: #0b0c0f; box-shadow: 0 0 0 3px #2b2e35, 0 10px 30px rgba(0,0,0,.35); gap: 0; }
+  .pp.lap { flex-direction: column; width: min(100%, 440px); aspect-ratio: 951 / 585; }
+  .pp.book { width: min(78%, 300px); aspect-ratio: 669 / 867; }
+  .pp.wide { width: min(100%, 440px); aspect-ratio: 951 / 585; gap: 8px; }
+  .pp .half { flex: 1; display: flex; gap: 6px; padding: 6px; min-width: 0; min-height: 0; border-radius: 12px; background: var(--panel); }
+  .pp.book .half, .pp.wide .half.right { flex-direction: column; }
+  .pp.wide .half.left { flex: 1.5; }
+  .pp .crease.h { height: 10px; margin: 0 6px; background: linear-gradient(180deg, transparent, rgba(255,255,255,.12), transparent); }
+  .pp .crease.v { width: 10px; position: relative; background: linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent); }
+  .pb { flex: 1; min-width: 0; min-height: 0; display: grid; place-items: center; text-align: center; padding: 4px; border-radius: 6px; border: 1.5px dashed var(--mute); color: var(--fg); font: 600 11.5px/1.2 var(--body); }
+  .pb.brd { flex: 2.2; border: 2px solid var(--hi); background: repeating-linear-gradient(90deg, transparent 0 18%, rgba(128,128,128,.18) 18% 20%), repeating-linear-gradient(0deg, transparent 0 18%, rgba(128,128,128,.18) 18% 20%); font-weight: 700; color: var(--hi); }
+  .clip { position: absolute; top: 10px; left: -6px; width: 22px; height: 50px; border: 3px solid #b9bec4; border-radius: 11px; }
+</style>
+
 </head>
 <body>
-<div class="wrap">
+<div id="bg" class="t-home"></div>
+<div id="app" class="t-home helpdoc">
 
-  <a class="back" href="javascript:window.close()">← Close this tab</a>
-  <h1>🕵️ How to Play Codenames</h1>
-  <p class="sub">Two rival spy agencies. Twenty-five secret codenames. One spymaster on each side knows exactly which words belong to their agents. The trouble is they can only talk in one-word clues. Make contact with all your agents before the other team does, and whatever you do, don't wake the assassin.</p>
-
-  <h2>The two teams</h2>
-  <div class="teams">
-    <div class="team red">
-      <h3>🔴 Red Team</h3>
-      <p>Has either 8 or 9 agents hidden on the board.</p>
-    </div>
-    <div class="team blue">
-      <h3>🔵 Blue Team</h3>
-      <p>Has either 8 or 9 agents hidden on the board.</p>
-    </div>
+<header class="hdr">
+  <div>
+    <h1>CODENAMES</h1>
+    <p class="sub"><span data-t="home">How to play</span><span data-t="casefile">Field manual · classified</span><span data-t="nightops">Operations briefing</span><span data-t="spyreel">The making-of featurette</span></p>
   </div>
-  <div class="card">
-    <p>A coin flip decides who goes first. The team that starts gets <em>9 agents</em> to find and the other team gets <em>8</em>, which keeps things fair. Check the scoreboard at the top of the game screen to see how many each team still has left.</p>
-  </div>
+  <a class="help back-btn" href="index.html" id="backBtn" aria-label="Back to the game">←</a>
+</header>
 
-  <h2>Your role</h2>
-  <div class="role">
-    <h3>🧠 Spymaster</h3>
-    <p>You see the secret colour of every card. Your job is to give clues that steer your team towards your agents and away from everything else. You can't point, hint, pull faces or say anything else. Just the clue.</p>
-  </div>
-  <div class="role ops">
-    <h3>🔍 Operative</h3>
-    <p>You see a board of plain words. Your job is to talk it out with your teammates, work out what your spymaster meant and tap the right cards. Every other player on the team is an operative.</p>
-  </div>
+<nav class="toc" aria-label="Sections">
+  <a href="#aim">The aim</a><a href="#setup">Setting up</a><a href="#cards">The cards</a><a href="#turn">A turn</a><a href="#workshop">Spymaster workshop</a><a href="#themes">Themes</a><a href="#bigscreens">Big screens</a><a href="#winning">Winning</a>
+</nav>
 
-  <h2>What's hiding under the cards</h2>
-  <div class="tiles">
-    <div class="tile-row">
-      <div class="mini red">Agent</div>
-      <div><h4>Red agent</h4><p>Belongs to Red. Reveal all of them and Red wins.</p></div>
-    </div>
-    <div class="tile-row">
-      <div class="mini blue">Agent</div>
-      <div><h4>Blue agent</h4><p>Belongs to Blue. Reveal all of them and Blue wins.</p></div>
-    </div>
-    <div class="tile-row">
-      <div class="mini yellow">Bystander</div>
-      <div><h4>Innocent bystander</h4><p>7 of these. Harmless, but tapping one ends your turn.</p></div>
-    </div>
-    <div class="tile-row">
-      <div class="mini black">☠️</div>
-      <div><h4>The assassin</h4><p>Only 1. Tap it and your team loses on the spot. 💣</p></div>
-    </div>
+<div class="card intro">
+  <p class="lab">Try a theme</p>
+  <div class="themes">
+    <button class="th on" data-k="home"><span class="tick">Selected</span><span class="sw home"><i></i><i></i><i></i></span><span class="nm">Classic</span><span class="ds">Clean &amp; simple</span></button>
+    <button class="th" data-k="casefile"><span class="tick">Selected</span><span class="sw casefile"><i></i><i></i><i></i></span><span class="nm">Case File</span><span class="ds">Dossier &amp; stamps</span></button>
+    <button class="th" data-k="nightops"><span class="tick">Selected</span><span class="sw nightops"><i></i><i></i><i></i></span><span class="nm">Night Ops</span><span class="ds">Control room</span></button>
+    <button class="th" data-k="spyreel"><span class="tick">Selected</span><span class="sw spyreel"><i></i><i></i><i></i></span><span class="nm">Spy Reel</span><span class="ds">60s film poster</span></button>
   </div>
-
-  <h2>Getting a game going</h2>
-  <div class="card">
-    <ol class="steps">
-      <li><strong>One person creates a game</strong> and becomes the host. A 4-letter room code appears.</li>
-      <li><strong>Everyone else joins</strong> by entering their name and that room code.</li>
-      <li><strong>Pick a team.</strong> Tap Join Red or Join Blue. You need at least 4 players in total, with 2 or more on each team.</li>
-      <li><strong>Choose spymasters.</strong> Exactly one person per team taps Become Spymaster.</li>
-      <li><strong>The host picks a word list,</strong> either the built-in default list or a custom list of at least 25 of your own words (inside jokes highly encouraged), then taps Start Game.</li>
-    </ol>
-    <p class="tip">Dropped out mid-game? Just rejoin with the same room code on the same device and you'll slot straight back into your team and role.</p>
-  </div>
-
-  <h2>How a turn works</h2>
-  <div class="card">
-    <ol class="steps">
-      <li><strong>The spymaster gives a clue</strong>: one word and a number from 1 to 9. The word links the cards, and the number says how many cards it points to.</li>
-      <li><strong>Operatives discuss</strong> which cards they think the clue points at. Argue, debate, second-guess everything.</li>
-      <li><strong>Tap a card to select it</strong>. It glows gold. <strong>Tap it again to confirm.</strong> This double tap saves you from fat-finger disasters.</li>
-      <li><strong>The card flips</strong> and shows its true colour to everyone.</li>
-      <li><strong>Keep going or stop.</strong> If it was yours, you can guess again, up to the clue's number. You can also tap End Turn whenever you'd rather play it safe.</li>
-    </ol>
-  </div>
-
-  <h2>Clue example</h2>
-  <div class="card">
-    <div class="clue-demo">
-      <div class="label">Clue</div>
-      <div class="word">OCEAN</div>
-      <div class="num">3 cards · 3 guesses left</div>
-    </div>
-    <div class="demo-board">
-      <div class="mini plain hit">Whale</div>
-      <div class="mini plain">Piano</div>
-      <div class="mini plain hit">Shark</div>
-      <div class="mini plain">Castle</div>
-      <div class="mini plain">Desert</div>
-      <div class="mini plain hit">Island</div>
-      <div class="mini plain">Rocket</div>
-      <div class="mini plain">Beach</div>
-    </div>
-    <p>Red's spymaster wants <em>Whale</em>, <em>Shark</em> and <em>Island</em>, so "Ocean, 3" makes sense. But careful: <em>Beach</em> fits that clue too, and if it's a bystander, or worse, a blue agent, the team could get burned. Good spymasters think about which wrong cards their clue might drag in.</p>
-  </div>
-
-  <h2>The guess limit</h2>
-  <div class="card">
-    <p>Your team gets <em>exactly as many guesses as the clue's number</em>. No more. "Ocean, 3" means 3 taps at most. The counter in the clue box shows how many you have left.</p>
-    <p>Your turn ends straight away when any of these happen:</p>
-    <div class="enders">
-      <div class="ender"><span class="icon">✋</span><strong>Out of guesses.</strong> <span class="d">You used every guess the clue allowed.</span></div>
-      <div class="ender"><span class="icon">🟡</span><strong>Bystander.</strong> <span class="d">You tapped an innocent yellow card.</span></div>
-      <div class="ender"><span class="icon">🎁</span><strong>Wrong team's agent.</strong> <span class="d">You just gave the other side a free point.</span></div>
-      <div class="ender"><span class="icon">💣</span><strong>The assassin.</strong> <span class="d">Not just your turn. Your whole game is over.</span></div>
-    </div>
-    <p class="tip">You can also tap End Turn yourself at any point.</p>
-  </div>
-
-  <h2>How you win (or lose)</h2>
-  <div class="card">
-    <div class="win-box">
-      <span class="icon">🏆</span>
-      <span class="txt"><strong>Find all your agents first.</strong> The moment your last agent is revealed, your team wins. Cue confetti. 🎉</span>
-    </div>
-    <div class="win-box">
-      <span class="icon">🎁</span>
-      <span class="txt"><strong>Win by accident.</strong> If the other team taps your final agent by mistake, you win anyway. Their loss, literally.</span>
-    </div>
-    <div class="win-box">
-      <span class="icon">💥</span>
-      <span class="txt"><strong>Hit the assassin and you lose instantly,</strong> no matter how far ahead you were. Stand well back.</span>
-    </div>
-  </div>
-
-  <h2>Fair clues vs. cheating</h2>
-  <div class="dos">
-    <div class="ok">
-      <h4>✅ Fair game</h4>
-      <ul>
-        <li>One single word</li>
-        <li>Proper nouns: <em>Titanic</em>, <em>Paris</em>, <em>Batman</em></li>
-        <li>Meanings, themes, pop culture, shared memories</li>
-        <li>Risky combos that link 4 or more cards</li>
-      </ul>
-    </div>
-    <div class="no">
-      <h4>🚫 Not allowed</h4>
-      <ul>
-        <li>Any word showing on the board (or part of one)</li>
-        <li>Spelling or letter hints like "starts with B"</li>
-        <li>Rhymes, accents, gestures, eyebrow waggling</li>
-        <li>Reacting while your team discusses</li>
-      </ul>
-    </div>
-  </div>
-
-  <h2>Tips from the field</h2>
-  <div class="card">
-    <p><strong>🧠 Spymasters:</strong> Play it safe early with a 2 and save the ambitious 4s for when the board has thinned out. Before you lock in a clue, scan for the assassin and ask yourself whether your word could possibly point at it.</p>
-    <p><strong>🔍 Operatives:</strong> Start with the card you're most confident about. Once you get past the number your spymaster is probably sure of, End Turn is often the smartest move.</p>
-    <p><strong>👀 Everyone:</strong> Pay attention to the other team's clues. They might reveal which words your opponents want, so you can avoid them.</p>
-  </div>
-
-  <h2>Quick questions</h2>
-  <div class="card faq">
-    <div>
-      <h4>Why can't I tap any cards?</h4>
-      <p>Either it's the other team's turn, your spymaster hasn't given a clue yet, you're the spymaster, or your team has used every guess for this clue.</p>
-    </div>
-    <div>
-      <h4>Why does my spymaster see colours and I don't?</h4>
-      <p>That's the whole point! Only spymasters see the secret key. Everyone sees the true colours once a card is flipped or the game ends.</p>
-    </div>
-    <div>
-      <h4>Can I give a clue of 0?</h4>
-      <p>Not in this version. Every clue needs a number from 1 to 9, since that's how many guesses your team gets.</p>
-    </div>
-    <div>
-      <h4>Where can I see what's happened so far?</h4>
-      <p>Scroll down to the Game log. It records every clue and every guess, so nobody can claim they "definitely said Shark".</p>
-    </div>
-    <div>
-      <h4>How do I play again?</h4>
-      <p>Tap Back to start on the results screen. That wipes the old game, and the host can create a fresh room.</p>
-    </div>
-  </div>
-
-  <p class="tip" style="margin-top:24px; text-align:center;">Good luck, agents. This message will not self-destruct, but the assassin will. 💣</p>
-
+  <p class="note">This whole guide changes with you, examples included. In a real game the host picks the theme in the lobby and everyone in the room sees it.</p>
 </div>
+
+<!-- THE AIM -->
+<h2 id="aim"><span data-t="home">The aim</span><span data-t="casefile">The assignment</span><span data-t="nightops">Mission objective</span><span data-t="spyreel">The plot</span></h2>
+<div class="teams">
+  <div class="team red"><h3 data-x="red">Red team</h3><p>Find all of your agents hidden among the 25 cards before Blue finds theirs.</p></div>
+  <div class="team blue"><h3 data-x="blue">Blue team</h3><p>Same job, other colour. The team that goes first has 9 agents; the other has 8.</p></div>
+</div>
+<div class="card">
+  <div class="role-row"><span class="role-ic">🕵️</span><div><b>Spymaster</b> (one per team): secretly sees which card is which. Gives one-word clues to steer the team towards their agents.</div></div>
+  <div class="role-row"><span class="role-ic">🔍</span><div><b>Operatives</b> (everyone else): see only words. Use the clue to tap the cards they think are their team's.</div></div>
+</div>
+
+<!-- SETUP -->
+<h2 id="setup"><span data-t="home">Setting up a room</span><span data-t="casefile">Opening a case</span><span data-t="nightops">Establishing a channel</span><span data-t="spyreel">Casting call</span></h2>
+<div class="card">
+  <ol class="steps">
+    <li>One person enters their name and taps <b data-x="create">Create a game</b>. They're the host and get a four-character room code.</li>
+    <li>Everyone else enters their name and the code, then taps <b>Join game</b>.</li>
+    <li>In the lobby, everyone picks <b>Join Red</b> or <b>Join Blue</b>. One person on each team taps <b>Become Spymaster</b>.</li>
+    <li>The host picks the theme and the word list (the default list, or your own 25+ words), then starts the game.</li>
+  </ol>
+  <p class="small" style="margin:10px 0 0">You need at least 4 players: each team needs one spymaster and at least one operative.</p>
+</div>
+
+<!-- CARDS -->
+<h2 id="cards"><span data-t="home">The cards</span><span data-t="casefile">The evidence</span><span data-t="nightops">Signal types</span><span data-t="spyreel">The cast</span></h2>
+<div class="card">
+  <p class="small" style="margin:0 0 10px">Tap each card to reveal it, just like in the game.</p>
+  <div class="board demo legend" id="legend"></div>
+  <div class="legend-txt">
+    <p><b class="cr">Red</b> and <b class="cb">blue agents</b>: find your own colour. Hitting the other team's agent helps them and ends your turn.</p>
+    <p><b>Bystanders</b>: harmless, but your turn ends.</p>
+    <p><b>The assassin</b>: tap it and your team loses on the spot.</p>
+  </div>
+  <button class="btn sec slim" data-act="legend-reset">Hide them again</button>
+</div>
+
+<!-- TURN -->
+<h2 id="turn"><span data-t="home">Taking a turn</span><span data-t="casefile">Working the case</span><span data-t="nightops">Running an op</span><span data-t="spyreel">Action!</span></h2>
+<div class="card">
+  <ol class="steps">
+    <li>The spymaster gives <b>one word and a number</b>. The number is how many cards the word links to.</li>
+    <li>Operatives talk it over and <b>tap a card to highlight it, then tap again</b> to lock it in.</li>
+    <li>You can make as many guesses as the number. Keep going while you're right, or tap <b>End turn</b> to stop early.</li>
+    <li>A wrong colour ends your turn straight away.</li>
+  </ol>
+</div>
+<div class="card try">
+  <p class="lab">Try it · you're on Red</p>
+  <div class="g-show"><div class="clue paper" id="demoClue">
+    <p class="lab" id="demoClueLab">Clue</p><div class="w" id="demoClueWord">SEASIDE</div><p class="n" id="demoClueN">2 cards · 2 guesses left</p>
+  </div></div>
+  <div class="board demo" id="turnBoard"></div>
+  <p class="demo-msg" id="turnMsg">Which two words go with the clue? Tap once to highlight, again to confirm.</p>
+  <div class="row-btns"><button class="btn sec slim" data-act="turn-end">End turn</button><button class="btn sec slim" data-act="turn-reset">Start again</button></div>
+</div>
+
+<!-- WORKSHOP -->
+<h2 id="workshop"><span data-t="home">The spymaster's workshop</span><span data-t="casefile">The spymaster's desk</span><span data-t="nightops">Spymaster console</span><span data-t="spyreel">The director's chair</span></h2>
+<div class="card">
+  <p style="margin:0 0 8px">An optional helper for planning clues. It shows a <b>key card</b>, your team's <b>hidden agents</b> as chips, and the words you must <b>steer clear of</b>. Tap the agents you're aiming at: they're outlined on the board and the number fills itself in.</p>
+  <ul class="bul">
+    <li>Only the spymaster gets the <b>Workshop</b> switch: in the lobby under <b>Give up Spymaster</b>, and in the corner of the clue box during the game.</li>
+    <li>It's your choice, on your phone. Nobody else sees it, and the host doesn't set it.</li>
+    <li>Swap spymasters and the switch moves with the role straight away.</li>
+    <li>It starts off on a normal phone (to save scrolling) and on for open or folded big screens.</li>
+  </ul>
+</div>
+<div class="card try">
+  <p class="lab">Try it · you're Red's spymaster</p>
+  <div id="clueGiveBox" class="ws-demo">
+    <div class="give-hd"><p class="lab" id="wsGiveLab">Give your team a clue</p><span id="wsGameSw"></span></div>
+    <div class="giverow"><input type="text" id="wsClue" placeholder="One-word clue" maxlength="24" autocomplete="off"><input type="number" id="wsNum" min="1" max="9" value="1" aria-label="Number of related cards"></div>
+    <button class="btn" id="wsSend" data-act="ws-send">Give clue</button>
+    <div class="workshop" id="wsPanel"></div>
+  </div>
+  <div class="board demo spy" id="wsBoard"></div>
+  <p class="demo-msg" id="wsMsg">Tap OCEAN, WHALE and SHIP in the workshop. What one word links them?</p>
+</div>
+
+<!-- THEMES -->
+<h2 id="themes"><span data-t="home">Themes</span><span data-t="casefile">Case files</span><span data-t="nightops">Operation modes</span><span data-t="spyreel">Tonight's features</span></h2>
+<div class="card">
+  <p style="margin:0 0 10px">The host's pick dresses the whole room: the lobby, the board, how clues arrive and how cards are revealed. Tap one to see it here.</p>
+  <div class="themeinfo" id="themeInfo"></div>
+  <button class="btn slim" data-act="clue-play">Play a clue arriving</button>
+</div>
+
+<!-- BIG SCREENS -->
+<h2 id="bigscreens"><span data-t="home">Big screens &amp; foldables</span><span data-t="casefile">Spreading out the file</span><span data-t="nightops">Multi-screen ops</span><span data-t="spyreel">Widescreen</span></h2>
+<div class="card">
+  <p style="margin:0 0 10px">On an iPad, or a foldable like the iPhone Duo, the game spreads out so the board gets the room it needs. Half-folded, nothing sits on the crease, and each theme dresses the two halves its own way. Only the phone being folded changes; everyone else's screen stays the same.</p>
+  <div class="holdtabs" role="tablist"><button class="on" data-hold="laptop" role="tab">Half-folded laptop</button><button data-hold="book" role="tab">Half-folded book</button><button data-hold="wide" role="tab">Open sideways</button></div>
+  <div class="phonepic" id="phonePic"></div>
+  <p class="small" id="holdNote"></p>
+  <p class="small" style="margin:8px 0 0">The half-folded layouts need two Safari settings turned on: Settings › Apps › Safari › Advanced › Feature Flags › <b>Device Posture API</b> and <b>Viewport Segments API</b>.</p>
+</div>
+
+<!-- WINNING -->
+<h2 id="winning"><span data-t="home">Winning</span><span data-t="casefile">Closing the case</span><span data-t="nightops">Mission outcome</span><span data-t="spyreel">The ending</span></h2>
+<div class="card">
+  <div class="role-row"><span class="role-ic">🏆</span><div><b>Find all your agents</b> and your team wins, even if the other team revealed the last one for you.</div></div>
+  <div class="role-row"><span class="role-ic">☠️</span><div><b>Reveal the assassin</b> and your team loses immediately.</div></div>
+</div>
+<div class="card">
+  <p class="lab">Spymaster tips</p>
+  <ul class="bul">
+    <li>No saying any word on the board, parts of them, or gestures. The clue is one word and one number.</li>
+    <li>Going for 2 that you're sure of beats 4 that might hit the assassin. The workshop's <b>steer clear</b> list is there for exactly this.</li>
+    <li>Operatives: if you're stuck, <b>End turn</b> is often the smart move.</li>
+  </ul>
+</div>
+
+<a class="btn" href="index.html" style="text-decoration:none;display:block;text-align:center;margin-top:16px">Back to the game</a>
+<p class="small center" style="margin:14px 0 0">Your theme choice here is only for this guide.</p>
+</div>
+<script>
+// ================= CODENAMES HELP: interactive examples, same looks as the game =================
+const THEMES = ["home", "casefile", "nightops", "spyreel"];
+const THEME_BASE = { home: "#151821", casefile: "#211c17", nightops: "#04090d", spyreel: "#f2e8d5" };
+const REVEAL_MS = 1400;
+const reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const capitalize = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $ = id => document.getElementById(id);
+const TX = {
+  home: { red: "Red team", blue: "Blue team", clue: t => `${capitalize(t)}'s clue`, give: "Give your team a clue", send: "Give clue", create: "Create a game" },
+  casefile: { red: "Red agency", blue: "Blue agency", clue: t => `Telegram from ${capitalize(t)}'s spymaster`, give: "Send your team a telegram", send: "Send telegram", create: "Open a new case" },
+  nightops: { red: "Red cell", blue: "Blue cell", clue: t => `Transmission · ${capitalize(t)} spymaster`, give: "Transmit a clue", send: "Transmit", create: "Start an operation" },
+  spyreel: { red: "Team Red", blue: "Team Blue", clue: t => `${capitalize(t)}'s clue`, give: "Give your team a clue", send: "Give clue", create: "Create a game" }
+};
+let curTheme = null, rv = null;
+const tx = () => TX[curTheme];
+
+// ---------- theme switching: the same circular reveal as the game ----------
+function setThemeClass(k) {
+  ["app", "bg"].forEach(id => { const el = $(id); THEMES.forEach(t => el.classList.remove("t-" + t)); el.classList.add("t-" + k); });
+  document.documentElement.style.background = THEME_BASE[k];
+  document.documentElement.style.colorScheme = k === "spyreel" ? "light" : "dark";
+  document.querySelectorAll("#app .th").forEach(b => b.classList.toggle("on", b.dataset.k === k));
+}
+function applyTheme(k, origin) {
+  if (rv) finishReveal();
+  if (k === curTheme) return;
+  const prev = curTheme; curTheme = k;
+  refreshAll();
+  if (!origin || prev === null || reduceMotion) { setThemeClass(k); return; }
+  const app = $("app"), r = app.getBoundingClientRect(), o = origin.getBoundingClientRect();
+  const x = o.left + o.width / 2, y = o.top + o.height / 2, R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 4;
+  const layer = document.createElement("div"); layer.className = "rv t-" + k;
+  const cl = app.cloneNode(true); cl.removeAttribute("id"); cl.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
+  cl.className = "app-clone helpdoc t-" + k; cl.style.cssText = `position:absolute;left:${r.left}px;top:${r.top}px;width:${r.width}px;margin:0`;
+  cl.querySelectorAll(".th").forEach(b => b.classList.toggle("on", b.dataset.k === k));
+  layer.appendChild(cl); document.body.appendChild(layer);
+  // the copy on top wears the new theme; underneath, the page keeps the old theme's words until the reveal finishes
+  curTheme = prev; refreshAll(); curTheme = k;
+  const anim = layer.animate([{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${R}px at ${x}px ${y}px)` }], { duration: REVEAL_MS, easing: "cubic-bezier(.45,0,.35,1)" });
+  rv = { layer, anim, k }; anim.onfinish = finishReveal;
+}
+function finishReveal() { if (!rv) return; const { layer, anim, k } = rv; rv = null; anim.onfinish = null; refreshAll(); setThemeClass(k); layer.remove(); }
+
+// ---------- cards: built and revealed exactly like the game ----------
+const AGENT_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-2-4H8z" fill="currentColor"/><circle cx="12" cy="10" r="4" fill="currentColor"/><path d="M4 22c1-6 4-8 8-8s7 2 8 8z" fill="currentColor"/></svg>`;
+const STAMP = { red: "Red<br>agent", blue: "Blue<br>agent", yellow: "Bystander", black: "Terminated" };
+const SIGNAL = { red: "RED", blue: "BLUE", yellow: "BYSTANDER", black: "ASSASSIN" };
+const cardsHTML = words => words.map((w, i) => `<button class="cn-card" data-i="${i}"><span class="key"></span><span class="tx">${esc(w)}</span><span class="face"></span></button>`).join("");
+function setFace(btn, color) {
+  const word = btn.querySelector(".tx").textContent, face = btn.querySelector(".face");
+  ["red", "blue", "yellow", "black"].forEach(c => btn.classList.toggle("k-" + c, color === c));
+  if (curTheme === "casefile") face.innerHTML = `${color === "red" || color === "blue" ? AGENT_SVG : ""}<span class="stamp">${STAMP[color] || ""}</span>`;
+  else if (curTheme === "nightops") face.innerHTML = `<span class="fw">${esc(word)}</span><small>${SIGNAL[color] || ""}</small>`;
+  else face.innerHTML = `${AGENT_SVG}<span class="fw">${esc(word)}</span>`;
+}
+function revealFx(btn) {
+  if (reduceMotion) { btn.classList.add("done"); return; }
+  const face = btn.querySelector(".face");
+  if (curTheme === "casefile") {
+    btn.classList.add("done");
+    face.animate([{ transform: "scale(2.6) rotate(-20deg)", opacity: 0 }, { transform: "scale(.92)", opacity: 1, offset: .7 }, { transform: "scale(1)", opacity: 1 }], { duration: 380, easing: "cubic-bezier(.3,1.4,.5,1)" });
+    btn.parentElement.animate([{ transform: "none" }, { transform: "translate(-2px,1px)" }, { transform: "translate(2px,-1px)" }, { transform: "none" }], { duration: 220, delay: 250 });
+  } else if (curTheme === "nightops") {
+    const t = btn.querySelector(".tx"), word = t.textContent, chars = "#$%&@*?!<>/\\01ABCDEFXZ"; let f = 0;
+    const iv = setInterval(() => { if (++f > 12) { clearInterval(iv); t.textContent = word; btn.classList.add("done"); btn.animate([{ filter: "brightness(2.2)" }, { filter: "brightness(1)" }], { duration: 500 }); return; } t.textContent = Array.from(word, () => chars[Math.floor(Math.random() * chars.length)]).join(""); }, 45);
+  } else {
+    btn.animate([{ transform: "rotateY(0)" }, { transform: "rotateY(90deg) scale(1.08)" }], { duration: 220, easing: "ease-in" }).onfinish = () => { btn.classList.add("done"); btn.animate([{ transform: "rotateY(-90deg) scale(1.08)" }, { transform: "rotateY(0) scale(1)" }], { duration: 280, easing: "cubic-bezier(.3,1.4,.5,1)" }); };
+  }
+}
+function reveal(btn, color) { if (btn.dataset.shown) return; btn.dataset.shown = "1"; btn.disabled = true; setFace(btn, color); revealFx(btn); }
+function clueIntro(box, wordEl, word) {
+  if (reduceMotion) { wordEl.textContent = word; return; }
+  if (curTheme === "nightops") { let i = 0; wordEl.textContent = ""; const iv = setInterval(() => { wordEl.textContent = word.slice(0, ++i); if (i >= word.length) clearInterval(iv); }, 90); }
+  else if (curTheme === "casefile") { wordEl.textContent = word; box.animate([{ transform: "translateY(-24px) rotate(-6deg)", opacity: 0 }, { transform: "translateY(0) rotate(-1deg)", opacity: 1 }], { duration: 450, easing: "cubic-bezier(.3,1.4,.5,1)" }); }
+  else { wordEl.textContent = word; box.animate([{ transform: "scale(.6)", opacity: 0 }, { transform: "scale(1.06)", opacity: 1, offset: .7 }, { transform: "scale(1)" }], { duration: 420, easing: "ease-out" }); }
+}
+
+// ---------- 1. the card legend ----------
+const LEG = [["OCEAN", "red"], ["ROCKET", "blue"], ["CASTLE", "yellow"], ["DRAGON", "black"]];
+function buildLegend() { $("legend").innerHTML = cardsHTML(LEG.map(x => x[0])); }
+
+// ---------- 2. an operative's turn ----------
+const TURN = [["SHELL", "red"], ["PIANO", "blue"], ["SANDCASTLE", "red"], ["MOUNTAIN", "yellow"], ["ROBOT", "blue"], ["WAVE", "red"], ["DESERT", "yellow"], ["SHARK", "black"], ["CROWN", "blue"], ["TRAIN", "yellow"], ["HONEY", "red"], ["KITE", "blue"]];
+let T = null;
+function buildTurn() {
+  T = { left: 2, armed: null, over: false };
+  $("turnBoard").innerHTML = cardsHTML(TURN.map(x => x[0]));
+  $("demoClueLab").textContent = tx().clue("red"); $("demoClueWord").textContent = "SEASIDE"; $("demoClueN").textContent = "2 cards · 2 guesses left";
+  $("turnMsg").textContent = "Which two words go with SEASIDE? Tap once to highlight, again to confirm.";
+}
+function turnTap(btn) {
+  if (T.over || btn.dataset.shown) return;
+  const i = +btn.dataset.i;
+  if (T.armed !== i) { T.armed = i; $("turnBoard").querySelectorAll(".cn-card").forEach(b => b.classList.toggle("armed", +b.dataset.i === i)); $("turnMsg").textContent = `${TURN[i][0]}? Tap it again to lock it in.`; return; }
+  btn.classList.remove("armed"); T.armed = null;
+  const col = TURN[i][1]; reveal(btn, col);
+  if (col === "red") { T.left--; $("demoClueN").textContent = `2 cards · ${T.left} guess${T.left === 1 ? "" : "es"} left`; $("turnMsg").textContent = T.left ? "Your agent! One more guess, or End turn." : "Two out of two. Turn over, nicely done."; if (!T.left) T.over = true; }
+  else if (col === "black") { T.over = true; $("turnMsg").textContent = "The assassin. In a real game your team would lose right now."; }
+  else { T.over = true; $("turnMsg").textContent = col === "blue" ? "That's Blue's agent: it counts for them and your turn ends." : "A bystander. Harmless, but your turn ends."; }
+}
+
+// ---------- 3. the spymaster's workshop ----------
+const WSB = [["OCEAN", "red"], ["PIRATE", "blue"], ["BEACH", "red"], ["CASTLE", "yellow"], ["PIANO", "blue"], ["ROCKET", "blue"], ["WHALE", "red"], ["DRAGON", "black"], ["KEY", "yellow"], ["LANTERN", "red"], ["DESERT", "yellow"], ["TELESCOPE", "blue"], ["SHIP", "red"], ["COOKIE", "yellow"], ["GHOST", "blue"], ["ISLAND", "red"], ["VELVET", "yellow"], ["TRAIN", "blue"], ["HONEY", "red"], ["ROBOT", "blue"], ["GLACIER", "yellow"], ["CROWN", "blue"], ["MAP", "red"], ["KITE", "yellow"], ["SPIDER", "red"]];
+const WS_REVEALED = new Set([3, 5, 9, 14]);
+const pick = new Set(); let wsOn = true;
+function buildWsBoard() {
+  const b = $("wsBoard"); b.innerHTML = cardsHTML(WSB.map(x => x[0]));
+  b.querySelectorAll(".cn-card").forEach((btn, i) => { const col = WSB[i][1]; btn.disabled = true; btn.classList.add("k-" + col); if (WS_REVEALED.has(i)) { btn.dataset.shown = "1"; setFace(btn, col); btn.classList.add("done"); } else btn.classList.add("show-key"); });
+}
+function renderWs() {
+  $("wsGiveLab").textContent = tx().give; $("wsSend").textContent = tx().send;
+  $("wsGameSw").innerHTML = `<button type="button" class="ws-switch ${wsOn ? "on" : ""}" role="switch" aria-checked="${wsOn}" data-act="ws-toggle"><span class="knob"></span><span class="wl">Workshop</span></button>`;
+  $("wsBoard").querySelectorAll(".cn-card").forEach((b, i) => b.classList.toggle("target", wsOn && pick.has(i)));
+  if (!wsOn) { $("wsPanel").innerHTML = ""; return; }
+  const mine = [], avoid = [];
+  WSB.forEach(([w, c], i) => { if (WS_REVEALED.has(i)) return; if (c === "red") mine.push(i); else if (c === "black" || c === "blue") avoid.push(i); });
+  avoid.sort((a, b) => (WSB[a][1] === "black" ? -1 : 0) - (WSB[b][1] === "black" ? -1 : 0));
+  $("wsPanel").innerHTML = `<div class="ws-key"><small>Key card</small><div class="kc">${WSB.map(([, c], i) => `<i class="kc-${c} ${WS_REVEALED.has(i) ? "used" : ""} ${pick.has(i) ? "pick" : ""}"></i>`).join("")}</div></div>
+    <div class="ws-main"><small>Your hidden agents · tap the ones this clue is for</small>
+      <div class="ws-chips">${mine.map(i => `<button type="button" class="ws-chip red ${pick.has(i) ? "on" : ""}" data-ws="${i}">${WSB[i][0]}</button>`).join("")}</div>
+      <p class="ws-sum">${pick.size ? `Aiming at <b>${pick.size}</b>: the number is set to ${pick.size}` : "Pick a few to plan a clue"}</p>
+      <small>Steer clear of</small><div class="ws-avoid">${avoid.map(i => `<span class="av ${WSB[i][1]}">${WSB[i][0]}</span>`).join("")}</div></div>`;
+}
+function wsSend() {
+  const w = $("wsClue").value.trim().toUpperCase(), n = +$("wsNum").value || 1;
+  if (!w) { $("wsMsg").textContent = "Type a one-word clue first."; return; }
+  if (/\s/.test(w)) { $("wsMsg").textContent = "Clues are one word only."; return; }
+  const onBoard = WSB.find(([x]) => x === w);
+  if (onBoard) { $("wsMsg").textContent = `${w} is on the board, so it can't be the clue.`; return; }
+  $("wsMsg").innerHTML = `Your team would now see: <b>${esc(w)} · ${n}</b>${pick.size ? `, aimed at ${[...pick].map(i => WSB[i][0]).join(", ")}` : ""}. ${/SEA|WATER|OCEAN|SAIL|NAVY|MARINE|NAUTICAL|PORT|HARBOUR|HARBOR/.test(w) ? "Nice. Just make sure nobody hears it and thinks of PIRATE." : ""}`;
+  $("wsClue").value = ""; $("wsNum").value = 1; pick.clear(); renderWs();
+}
+
+// ---------- 4. what each theme does ----------
+const THEME_INFO = {
+  home: [["Look", "Clean cards on a navy table. Easy to read from across the room."], ["Clues", "Pop in with a quick bounce."], ["Reveals", "Cards flip over to show the agent's colour."]],
+  casefile: [["Look", "A detective's desk: manila folders, paper cards, typewriter lettering."], ["Clues", "Arrive as telegrams from the spymaster, dropped onto the desk."], ["Reveals", "Cards are stamped RED AGENT, BLUE AGENT, BYSTANDER or TERMINATED."]],
+  nightops: [["Look", "A green-glowing control room with scanlines."], ["Clues", "Typed out letter by letter as a transmission."], ["Reveals", "Words scramble like a code being cracked, then lock in."]],
+  spyreel: [["Look", "A bold 60s spy-film poster: cream, orange and chunky lettering."], ["Clues", "Burst in like a title card."], ["Reveals", "Cards flip to show the agent, poster-style."]]
+};
+function renderThemeInfo() {
+  $("themeInfo").innerHTML = `<div class="g-show"><div class="clue paper" id="tiClue"><p class="lab">${esc(tx().clue("blue"))}</p><div class="w" id="tiWord">GALAXY</div><p class="n">2 cards · 2 guesses left</p></div></div>
+    <div class="ti-rows">${THEME_INFO[curTheme].map(([h, t]) => `<div><b>${h}</b><span>${t}</span></div>`).join("")}</div>
+    <div class="board demo mini3" id="tiBoard">${cardsHTML(["ROCKET", "MOON", "CASTLE"])}</div>`;
+}
+function playThemeDemo() {
+  clueIntro($("tiClue"), $("tiWord"), "GALAXY");
+  const cards = $("tiBoard").querySelectorAll(".cn-card"), cols = ["blue", "blue", "yellow"];
+  cards.forEach((b, i) => { delete b.dataset.shown; b.disabled = false; b.classList.remove("done"); setTimeout(() => reveal(b, cols[i]), 900 + i * 500); });
+}
+
+// ---------- 5. big screens ----------
+const HOLD = {
+  laptop: { note: "Propped up like a little laptop: the board stands on the top half and you tap and type on the bottom half, so the keyboard never covers the board.",
+    home: [["Score", "The board", "Clue"], ["Clue box + workshop, or End turn", "Game log"]],
+    casefile: [["Score", "The board", "Telegram"], ["Western Agency telegram (your clue)", "Ticker tape · STOP"]],
+    nightops: [["Score", "Monitor: the board", "Transmission"], ["> TRANSMIT terminal", "Comms terminal log"]],
+    spyreel: [["Score", "Cinema screen: the board", "Now showing"], ["Clue box + workshop", "The credits"]] },
+  book: { note: "Held like a book: the board on the left page, everything else on the right.",
+    home: [["Score", "The board"], ["Clue", "Workshop", "Game log"]],
+    casefile: [["Score", "Dossier page: the board"], ["Telegram", "Workshop", "Typed case notes"], "clip"],
+    nightops: [["Score", "Left monitor: the grid"], ["Transmission", "Console", "Comms terminal"]],
+    spyreel: [["Score", "The film: the board"], ["Marquee: the clue", "Workshop", "The credits"]] },
+  wide: { note: "Opened flat and sideways (or on an iPad): a big board on the left, everything else beside it.",
+    home: [["The board"], ["Score", "Clue + workshop", "Game log"]], casefile: [["The board"], ["Score", "Telegram", "Ticker tape"]], nightops: [["Monitor: the board"], ["Score", "Transmission", "Terminal"]], spyreel: [["Screen: the board"], ["Score", "Now showing", "The credits"]] }
+};
+let hold = "laptop";
+function renderHold() {
+  const H = HOLD[hold], d = H[curTheme], a = d[0], b = d[1];
+  const blk = (t, big) => `<span class="pb ${big ? "big" : ""} ${/board|grid|screen|film/i.test(t) ? "brd" : ""}">${esc(t)}</span>`;
+  let html;
+  if (hold === "laptop") html = `<div class="pp lap"><div class="half top">${a.map(t => blk(t)).join("")}</div><div class="crease h"></div><div class="half bot">${b.map(t => blk(t)).join("")}</div></div>`;
+  else if (hold === "book") html = `<div class="pp book"><div class="half left">${a.map(t => blk(t)).join("")}</div><div class="crease v">${d[2] === "clip" ? '<span class="clip"></span>' : ""}</div><div class="half right">${b.map(t => blk(t)).join("")}</div></div>`;
+  else html = `<div class="pp wide"><div class="half left">${a.map(t => blk(t, true)).join("")}</div><div class="half right">${b.map(t => blk(t)).join("")}</div></div>`;
+  $("phonePic").innerHTML = html; $("holdNote").textContent = H.note;
+  document.querySelectorAll(".holdtabs button").forEach(x => { x.classList.toggle("on", x.dataset.hold === hold); x.setAttribute("aria-selected", x.dataset.hold === hold); });
+}
+
+// ---------- wiring ----------
+function refreshAll() {
+  document.querySelectorAll("#app [data-x]").forEach(el => { const k = el.dataset.x; if (tx()[k]) el.textContent = tx()[k]; });
+  buildLegend(); buildTurn(); buildWsBoard(); renderWs(); renderThemeInfo(); renderHold();
+}
+document.addEventListener("click", e => {
+  const t = e.target;
+  if (t.closest(".app-clone")) return;
+  const th = t.closest(".th"); if (th) return applyTheme(th.dataset.k, th);
+  const lc = t.closest("#legend .cn-card"); if (lc) return reveal(lc, LEG[+lc.dataset.i][1]);
+  const tc = t.closest("#turnBoard .cn-card"); if (tc) return turnTap(tc);
+  const ws = t.closest("[data-ws]"); if (ws) { const i = +ws.dataset.ws; pick.has(i) ? pick.delete(i) : pick.add(i); if (pick.size) $("wsNum").value = Math.min(9, pick.size); return renderWs(); }
+  const h = t.closest("[data-hold]"); if (h) { hold = h.dataset.hold; return renderHold(); }
+  const a = t.closest("[data-act]"); if (!a) return;
+  const act = a.dataset.act;
+  if (act === "legend-reset") buildLegend();
+  if (act === "turn-reset") buildTurn();
+  if (act === "turn-end") { if (!T.over) { T.over = true; $("turnMsg").textContent = "Turn ended. Stopping early is often the smart move."; } }
+  if (act === "ws-toggle") { wsOn = !wsOn; renderWs(); $("wsMsg").textContent = wsOn ? "Workshop on." : "Workshop off: just the clue box, like a normal phone gets by default."; }
+  if (act === "ws-send") wsSend();
+  if (act === "clue-play") playThemeDemo();
+});
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "wsClue") wsSend(); });
+// opened from the game in a new tab: the back arrow closes it if it can, otherwise goes to the game
+$("backBtn").addEventListener("click", e => { if (window.opener || history.length <= 1) { e.preventDefault(); window.close(); setTimeout(() => location.href = "index.html", 250); } });
+applyTheme("home", null);
+
+</script>
 </body>
 </html>
